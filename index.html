@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ganesh Puja Samiti - KATHRA-GANESH-PUJA</title>
+  <style>
+    :root {
+      --bg: #fff8f1;
+      --card: #ffffff;
+      --primary: #d9480f;
+      --primary-dark: #a63306;
+      --text: #1f1b18;
+      --muted: #665e57;
+      --border: #ead9c8;
+      --success: #198754;
+      --danger: #c92a2a;
+      --whatsapp: #128c7e;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 960px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, #e8590c, #c92a2a);
+      color: #fff; padding: 18px; border-radius: 14px; margin-bottom: 16px;
+    }
+    .header h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    .header p { margin: 2px 0; font-size: 0.9rem; opacity: 0.95; }
+    .status-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--card); border: 1px solid var(--border); padding: 12px 14px;
+      border-radius: 10px; margin-bottom: 14px; font-size: 0.9rem;
+    }
+    .action-toolbar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+    }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); }
+    .stat-value { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 9px 14px; border: 1px solid var(--border); background: var(--card);
+      border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--text);
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .panel {
+      display: none; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; margin-bottom: 16px;
+    }
+    .panel.active { display: block; }
+    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .search-box { width: 100%; margin-bottom: 10px; background: #fffcf9; }
+    input, select, button {
+      padding: 10px 12px; border-radius: 8px; border: 1px solid #d5c5b6; font-size: 0.92rem;
+    }
+    button.primary { background: var(--primary); color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    button.primary:hover { background: var(--primary-dark); }
+    button.secondary { background: #f3ece4; color: var(--text); border: 1px solid var(--border); cursor: pointer; font-weight: 600; }
+    button.whatsapp { background: var(--whatsapp); color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    button.edit-btn { background: #2b8a3e; color: #fff; border: none; padding: 5px 9px; font-size: 0.8rem; cursor: pointer; margin-right: 4px; }
+    button.danger { background: var(--danger); color: #fff; border: none; padding: 5px 9px; font-size: 0.8rem; cursor: pointer; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.88rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 8px; text-align: left; }
+    th { background: #fdf3ea; font-weight: 700; }
+    .pos { color: var(--success); font-weight: 700; }
+    .neg { color: var(--danger); font-weight: 700; }
+    .date-cell { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
+    .lock-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    @media print {
+      .status-bar, .action-toolbar, .tabs, form, .search-box, .no-print { display: none !important; }
+      .panel { display: block !important; border: none; padding: 0; margin-bottom: 20px; }
+      body { background: #fff; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Ganesh Puja Samiti</h1>
+      <p>Kathra (Golra Tol), Ward No. 08, Manigachhi, Darbhanga, Bihar - 847423</p>
+      <p>Room Code: <strong>KATHRA-GANESH-PUJA</strong></p>
+    </div>
+
+    <div class="status-bar">
+      <div id="syncStatus">Firestore से जुड़ रहा है...</div>
+      <div class="lock-row">
+        <span id="accessBadge">View Mode (सिर्फ़ देखें)</span>
+        <input type="password" id="pinInput" placeholder="Admin PIN" style="width:115px; padding:7px 10px;" />
+        <button class="secondary" id="unlockBtn" style="padding:7px 12px;">Unlock Edit</button>
+      </div>
+    </div>
+
+    <div class="action-toolbar">
+      <button class="whatsapp" id="whatsappShareBtn">WhatsApp पर हिसाब भेजें</button>
+      <button class="secondary" id="printReportBtn">PDF / प्रिंट रिपोर्ट</button>
+      <button class="secondary" id="exportCsvBtn">Excel (CSV) डाउनलोड</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-label">कुल सदस्य (Members)</div>
+        <div class="stat-value" id="totalMembers">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">कुल चंदा (Donations)</div>
+        <div class="stat-value pos" id="totalDonations">₹0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">कुल ख़र्च (Expenses)</div>
+        <div class="stat-value neg" id="totalExpenses">₹0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">बाक़ी शेष (Balance)</div>
+        <div class="stat-value" id="netBalance">₹0</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="donationsTab">चंदा (Donations)</button>
+      <button class="tab-btn" data-tab="expensesTab">ख़र्च (Expenses)</button>
+      <button class="tab-btn" data-tab="membersTab">सदस्य (Members)</button>
+    </div>
+
+    <!-- Donations Panel -->
+    <div class="panel active" id="donationsTab">
+      <h3>चंदा विवरण (Donations)</h3>
+      <form id="donationForm" class="grid-form">
+        <input type="text" id="donatorName" placeholder="दाता / सदस्य का नाम" required />
+        <input type="number" id="donationAmount" placeholder="राशि (₹)" min="1" required />
+        <select id="donationMode">
+          <option value="Cash">Cash</option>
+          <option value="UPI">UPI</option>
+          <option value="Bank">Bank</option>
+        </select>
+        <input type="text" id="donationNote" placeholder="विवरण (वैकल्पिक)" />
+        <button type="submit" class="primary">चंदा सेव करें</button>
+      </form>
+      <input type="text" id="searchDonations" class="search-box" placeholder="नाम या विवरण से चंदा खोजें..." />
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>नाम</th><th>माध्यम</th><th>विवरण</th><th>तारीख़/समय</th><th>राशि</th><th class="no-print">कार्रवाई</th></tr>
+          </thead>
+          <tbody id="donationsList"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Expenses Panel -->
+    <div class="panel" id="expensesTab">
+      <h3>ख़र्च विवरण (Expenses)</h3>
+      <form id="expenseForm" class="grid-form">
+        <input type="text" id="expenseTitle" placeholder="ख़र्च का मद (जैसे पंडाल, मूर्ति, प्रसाद)" required />
+        <input type="number" id="expenseAmount" placeholder="राशि (₹)" min="1" required />
+        <input type="text" id="expenseBy" placeholder="किसने ख़र्च किया" />
+        <button type="submit" class="primary">ख़र्च सेव करें</button>
+      </form>
+      <input type="text" id="searchExpenses" class="search-box" placeholder="मद या व्यक्ति के नाम से ख़र्च खोजें..." />
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>मद / विवरण</th><th>किसने किया</th><th>तारीख़/समय</th><th>राशि</th><th class="no-print">कार्रवाई</th></tr>
+          </thead>
+          <tbody id="expensesList"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Members Panel -->
+    <div class="panel" id="membersTab">
+      <h3>समिति सदस्य (Members)</h3>
+      <form id="memberForm" class="grid-form">
+        <input type="text" id="memberName" placeholder="सदस्य का नाम" required />
+        <input type="text" id="memberPhone" placeholder="मोबाइल नंबर (वैकल्पिक)" />
+        <input type="text" id="memberRole" placeholder="पद / भूमिका (जैसे सदस्य, कोषाध्यक्ष)" />
+        <button type="submit" class="primary">सदस्य सेव करें</button>
+      </form>
+      <input type="text" id="searchMembers" class="search-box" placeholder="सदस्य का नाम या पद खोजें..." />
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>नाम</th><th>मोबाइल</th><th>पद / भूमिका</th><th>तारीख़</th><th class="no-print">कार्रवाई</th></tr>
+          </thead>
+          <tbody id="membersList"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const ADMIN_PIN = "2026";
+    const firebaseConfig = {
+      apiKey: "AIzaSyAIgg0niV2cVszF5m2wNV77V7y-OteVgGc",
+      authDomain: "ganesh-puja-samiti.firebaseapp.com",
+      projectId: "ganesh-puja-samiti",
+      storageBucket: "ganesh-puja-samiti.firebasestorage.app",
+      messagingSenderId: "542620055139",
+      appId: "1:542620055139:web:aafc2659ddae9a09afea56",
+      measurementId: "G-XJS3LCC1S6"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const ROOM_PATH = ["samiti_rooms", "KATHRA-GANESH-PUJA"];
+
+    let isAdmin = false;
+    let donationsData = [];
+    let expensesData = [];
+    let membersData = [];
+
+    const syncStatus = document.getElementById("syncStatus");
+    const accessBadge = document.getElementById("accessBadge");
+    const pinInput = document.getElementById("pinInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+
+    signInAnonymously(auth).catch(() => {});
+
+    unlockBtn.addEventListener("click", () => {
+      if (pinInput.value.trim() === ADMIN_PIN) {
+        isAdmin = true;
+        accessBadge.textContent = "Edit Mode चालू";
+        accessBadge.style.color = "#198754";
+        accessBadge.style.fontWeight = "700";
+        pinInput.value = "";
+        renderAll();
+      } else {
+        alert("गलत PIN! सही Admin PIN डालें।");
+      }
+    });
+
+    function requireAdmin() {
+      if (!isAdmin) {
+        alert("बदलाव करने के लिए पहले सही Admin PIN डालकर Unlock Edit करें।");
+        return false;
+      }
+      return true;
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function colRef(sub) {
+      return collection(db, ROOM_PATH[0], ROOM_PATH[1], sub);
+    }
+
+    function formatINR(num) {
+      return "₹" + Number(num || 0).toLocaleString("en-IN");
+    }
+
+    function formatDate(item) {
+      if (item.dateText) return item.dateText;
+      if (item.createdAt && typeof item.createdAt.toDate === "function") {
+        return item.createdAt.toDate().toLocaleString("hi-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+      }
+      return "-";
+    }
+
+    function nowLabel() {
+      return new Date().toLocaleString("hi-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function updateStats() {
+      const donTotal = donationsData.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const expTotal = expensesData.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const bal = donTotal - expTotal;
+      document.getElementById("totalMembers").textContent = membersData.length;
+      document.getElementById("totalDonations").textContent = formatINR(donTotal);
+      document.getElementById("totalExpenses").textContent = formatINR(expTotal);
+      const balEl = document.getElementById("netBalance");
+      balEl.textContent = formatINR(bal);
+      balEl.className = "stat-value " + (bal >= 0 ? "pos" : "neg");
+    }
+
+    function renderDonations() {
+      const q = document.getElementById("searchDonations").value.trim().toLowerCase();
+      const rows = donationsData.filter((d) =>
+        (d.name || "").toLowerCase().includes(q) || (d.note || "").toLowerCase().includes(q)
+      );
+      document.getElementById("donationsList").innerHTML = rows.map((d) => `
+        <tr>
+          <td>${escapeHtml(d.name)}</td>
+          <td>${escapeHtml(d.mode || "Cash")}</td>
+          <td>${escapeHtml(d.note || "-")}</td>
+          <td class="date-cell">${escapeHtml(formatDate(d))}</td>
+          <td class="pos">${formatINR(d.amount)}</td>
+          <td class="no-print">${isAdmin ? `
+            <button class="edit-btn" onclick="window.editDonation('${d.id}')">बदलें</button>
+            <button class="danger" onclick="window.removeItem('donations','${d.id}')">हटाएं</button>` : "-"}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderExpenses() {
+      const q = document.getElementById("searchExpenses").value.trim().toLowerCase();
+      const rows = expensesData.filter((e) =>
+        (e.title || "").toLowerCase().includes(q) || (e.by || "").toLowerCase().includes(q)
+      );
+      document.getElementById("expensesList").innerHTML = rows.map((e) => `
+        <tr>
+          <td>${escapeHtml(e.title)}</td>
+          <td>${escapeHtml(e.by || "-")}</td>
+          <td class="date-cell">${escapeHtml(formatDate(e))}</td>
+          <td class="neg">${formatINR(e.amount)}</td>
+          <td class="no-print">${isAdmin ? `
+            <button class="edit-btn" onclick="window.editExpense('${e.id}')">बदलें</button>
+            <button class="danger" onclick="window.removeItem('expenses','${e.id}')">हटाएं</button>` : "-"}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderMembers() {
+      const q = document.getElementById("searchMembers").value.trim().toLowerCase();
+      const rows = membersData.filter((m) =>
+        (m.name || "").toLowerCase().includes(q) || (m.role || "").toLowerCase().includes(q)
+      );
+      document.getElementById("membersList").innerHTML = rows.map((m) => `
+        <tr>
+          <td>${escapeHtml(m.name)}</td>
+          <td>${escapeHtml(m.phone || "-")}</td>
+          <td>${escapeHtml(m.role || "सदस्य")}</td>
+          <td class="date-cell">${escapeHtml(formatDate(m))}</td>
+          <td class="no-print">${isAdmin ? `
+            <button class="edit-btn" onclick="window.editMember('${m.id}')">बदलें</button>
+            <button class="danger" onclick="window.removeItem('members','${m.id}')">हटाएं</button>` : "-"}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderAll() {
+      updateStats();
+      renderDonations();
+      renderExpenses();
+      renderMembers();
+    }
+
+    ["searchDonations", "searchExpenses", "searchMembers"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", renderAll);
+    });
+
+    window.removeItem = async (sub, id) => {
+      if (!requireAdmin()) return;
+      if (confirm("क्या आप वाक़ई इसे हटाना चाहते हैं?")) {
+        await deleteDoc(doc(db, ROOM_PATH[0], ROOM_PATH[1], sub, id));
+      }
+    };
+
+    window.editDonation = async (id) => {
+      if (!requireAdmin()) return;
+      const item = donationsData.find((x) => x.id === id);
+      if (!item) return;
+      const name = prompt("दाता का नाम:", item.name);
+      if (name === null) return;
+      const amount = prompt("चंदा राशि (₹):", item.amount);
+      if (amount === null || isNaN(Number(amount))) return;
+      const note = prompt("विवरण:", item.note || "");
+      await updateDoc(doc(db, ROOM_PATH[0], ROOM_PATH[1], "donations", id), {
+        name: name.trim(),
+        amount: Number(amount),
+        note: (note || "").trim()
+      });
+    };
+
+    window.editExpense = async (id) => {
+      if (!requireAdmin()) return;
+      const item = expensesData.find((x) => x.id === id);
+      if (!item) return;
+      const title = prompt("ख़र्च का मद:", item.title);
+      if (title === null) return;
+      const amount = prompt("ख़र्च राशि (₹):", item.amount);
+      if (amount === null || isNaN(Number(amount))) return;
+      const by = prompt("किसने ख़र्च किया:", item.by || "");
+      await updateDoc(doc(db, ROOM_PATH[0], ROOM_PATH[1], "expenses", id), {
+        title: title.trim(),
+        amount: Number(amount),
+        by: (by || "").trim()
+      });
+    };
+
+    window.editMember = async (id) => {
+      if (!requireAdmin()) return;
+      const item = membersData.find((x) => x.id === id);
+      if (!item) return;
+      const name = prompt("सदस्य का नाम:", item.name);
+      if (name === null) return;
+      const phone = prompt("मोबाइल नंबर:", item.phone || "");
+      const role = prompt("पद / भूमिका:", item.role || "");
+      await updateDoc(doc(db, ROOM_PATH[0], ROOM_PATH[1], "members", id), {
+        name: name.trim(),
+        phone: (phone || "").trim(),
+        role: (role || "").trim()
+      });
+    };
+
+    document.getElementById("donationForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!requireAdmin()) return;
+      await addDoc(colRef("donations"), {
+        name: document.getElementById("donatorName").value.trim(),
+        amount: Number(document.getElementById("donationAmount").value),
+        mode: document.getElementById("donationMode").value,
+        note: document.getElementById("donationNote").value.trim(),
+        dateText: nowLabel(),
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+    });
+
+    document.getElementById("expenseForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!requireAdmin()) return;
+      await addDoc(colRef("expenses"), {
+        title: document.getElementById("expenseTitle").value.trim(),
+        amount: Number(document.getElementById("expenseAmount").value),
+        by: document.getElementById("expenseBy").value.trim(),
+        dateText: nowLabel(),
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+    });
+
+    document.getElementById("memberForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!requireAdmin()) return;
+      await addDoc(colRef("members"), {
+        name: document.getElementById("memberName").value.trim(),
+        phone: document.getElementById("memberPhone").value.trim(),
+        role: document.getElementById("memberRole").value.trim(),
+        dateText: nowLabel(),
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+    });
+
+    document.getElementById("whatsappShareBtn").addEventListener("click", () => {
+      const donTotal = donationsData.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const expTotal = expensesData.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const bal = donTotal - expTotal;
+      const lines = [
+        "*Ganesh Puja Samiti*",
+        "Kathra (Golra Tol), Ward No. 08, Manigachhi, Darbhanga",
+        `तारीख़: ${nowLabel()}`,
+        "",
+        `• कुल सदस्य: ${membersData.length}`,
+        `• कुल चंदा: ${formatINR(do
