@@ -3,307 +3,414 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ganesh Puja Samiti — App</title>
+  <title>Ganesh Puja Samiti</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #d9480f;
-      --primary-dark: #a63205;
-      --accent: #f59f00;
-      --bg: #fff8f1;
+      --primary-deep: #9c2b06;
+      --bg: #faf6f2;
       --card: #ffffff;
-      --text: #1f242d;
-      --muted: #5c6573;
-      --border: #ead9c8;
-      --success: #1b7f4c;
-      --success-bg: #e6f6ed;
-      --warn: #b45309;
-      --warn-bg: #fef3c7;
-      --danger: #b91c1c;
-      --danger-bg: #fee2e2;
-      --info: #1d4ed8;
-      --info-bg: #dbeafe;
+      --text: #1b2028;
+      --muted: #647082;
+      --border: #eaded2;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --blue: #1d4ed8;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
-      background: linear-gradient(180deg, #fff3e6 0%, #fffaf5 45%, #f7f3ee 100%);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
     }
 
-    .app-header {
-      background: linear-gradient(135deg, #9e2a06 0%, #d9480f 55%, #e8590c 100%);
+    .topbar {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(255, 224, 130, 0.24) 0%, transparent 34%),
+        radial-gradient(circle at 12% 85%, rgba(255, 183, 77, 0.2) 0%, transparent 32%),
+        linear-gradient(135deg, #8f2404 0%, #d9480f 55%, #ea580c 100%);
       color: #fff;
       padding: 18px 20px;
-      box-shadow: 0 8px 24px rgba(158, 42, 6, 0.25);
+      box-shadow: 0 8px 24px rgba(143, 36, 4, 0.22);
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 50;
+      overflow: hidden;
     }
 
-    .header-inner {
-      max-width: 1220px;
+    .topbar::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      top: -30px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 18px solid rgba(255, 236, 179, 0.1);
+      pointer-events: none;
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
+      position: relative;
+      z-index: 1;
     }
 
-    .brand-box {
+    .brand {
       display: flex;
       align-items: center;
       gap: 14px;
     }
 
-    .logo-badge {
-      width: 54px;
-      height: 54px;
+    .ganesh-emblem {
+      width: 56px;
+      height: 56px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1.5px solid rgba(255, 224, 130, 0.65);
+      background: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.08));
+      border: 1.5px solid rgba(255, 224, 130, 0.7);
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.15);
     }
 
-    .app-title {
-      font-size: 1.35rem;
+    .samiti-name {
+      font-size: 1.36rem;
       font-weight: 800;
-      letter-spacing: 0.3px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
-    .app-subtitle {
+    .samiti-addr {
       font-size: 0.85rem;
-      color: #ffe8cc;
+      color: #ffedd5;
       margin-top: 2px;
     }
 
-    .room-pill {
+    .room-tag {
       display: inline-block;
       margin-top: 5px;
-      background: rgba(0, 0, 0, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 2px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
+      background: rgba(0, 0, 0, 0.24);
+      font-size: 0.75rem;
+      font-weight: 700;
     }
 
-    .header-actions {
+    .actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
 
-    button, select, input {
-      font-family: inherit;
-    }
+    button, input, select { font-family: inherit; }
 
     .btn {
       border: none;
       border-radius: 10px;
       padding: 9px 14px;
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 0.85rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      transition: transform 0.1s ease;
     }
-
-    .btn:active { transform: scale(0.98); }
+    .btn:active { transform: scale(0.97); }
+    .btn-white { background: #fff; color: var(--primary-deep); }
+    .btn-glass { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+    .btn-wa { background: #25D366; color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-dark { background: #1f2937; color: #fff; }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-light { background: #fff; color: var(--primary-dark); }
-    .btn-light:hover { background: #fff3e6; }
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.38);
-    }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.24); }
-    .btn-green { background: var(--success); color: #fff; }
-    .btn-blue { background: var(--info); color: #fff; }
-    .btn-dark { background: #262c36; color: #fff; }
-    .btn-danger-sm {
-      background: var(--danger-bg);
-      color: var(--danger);
-      padding: 5px 10px;
-      font-size: 0.78rem;
-      border-radius: 8px;
-    }
-    .btn-edit-sm {
-      background: var(--info-bg);
-      color: var(--info);
-      padding: 5px 10px;
-      font-size: 0.78rem;
-      border-radius: 8px;
-    }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-sm-edit { background: #e0e7ff; color: #1e40af; padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
+    .btn-sm-del { background: var(--red-bg); color: var(--red); padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
 
-    .container {
-      max-width: 1220px;
+    .wrap {
+      max-width: 1180px;
       margin: 18px auto 0;
       padding: 0 16px;
     }
 
-    .status-bar {
+    .guard-bar {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 16px;
+      padding: 10px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
-    }
-
-    .status-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       gap: 10px;
-      font-size: 0.88rem;
+      margin-bottom: 18px;
     }
 
-    .chip {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-    .chip-view { background: var(--info-bg); color: var(--info); }
-    .chip-edit { background: var(--success-bg); color: var(--success); }
-    .chip-sync { background: #f1f3f5; color: #343a40; }
-
-    .pin-box {
+    .guard-left {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
 
-    .pin-box input {
-      width: 110px;
-      padding: 8px 10px;
+    .state-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .state-view { background: #e0f2fe; color: #0369a1; }
+    .state-edit { background: var(--green-bg); color: var(--green); }
+
+    .pass-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pass-controls input {
+      width: 120px;
+      padding: 8px 11px;
       border: 1.5px solid var(--border);
       border-radius: 9px;
+      font-size: 0.88rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #14532d;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
       font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: all 0.25s ease;
     }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
-    .stats-grid {
+    .five-boxes {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
     }
 
-    .stat-card {
+    .box-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 15px 16px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
     }
 
-    .stat-label {
-      font-size: 0.8rem;
+    .box-card .lbl {
+      font-size: 0.82rem;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    .stat-value {
-      font-size: 1.42rem;
+    .box-card .val {
+      font-size: 1.5rem;
       font-weight: 800;
-      margin-top: 4px;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .stat-sub {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 3px;
+    .inr-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--green-bg);
+      color: var(--green);
+      font-size: 0.95rem;
+      font-weight: 800;
+      flex-shrink: 0;
     }
 
-    .tabs {
+    .box-card input.inline-total-input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 4px 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--blue);
+      background: #f8fafc;
+    }
+
+    .val-green { color: var(--green); }
+    .val-blue { color: var(--blue); }
+    .val-amber { color: var(--amber); }
+
+    .nav-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
-    .tab-btn {
+    .nav-tab {
       background: var(--card);
       color: var(--text);
       border: 1.5px solid var(--border);
-      padding: 10px 16px;
+      padding: 11px 18px;
       border-radius: 12px;
+      font-size: 0.9rem;
       font-weight: 700;
-      font-size: 0.88rem;
       cursor: pointer;
     }
 
-    .tab-btn.active {
+    .nav-tab.active {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
     }
 
-    .panel {
+    .section-box {
       display: none;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+      padding: 20px;
+    }
+    .section-box.active { display: block; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
-    .panel.active { display: block; }
+    .section-head h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-deep);
+    }
 
-    .panel-title {
-      font-size: 1.08rem;
+    .date-pill {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
       font-weight: 700;
-      margin-bottom: 14px;
-      color: var(--primary-dark);
     }
 
-    .form-grid {
+    .member-builder {
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 780px) {
+      .member-builder { grid-template-columns: 1fr; }
+    }
+
+    .photo-studio {
+      border: 1.5px dashed #d6c3b1;
+      background: #fffaf5;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .avatar-frame {
+      width: 116px;
+      height: 116px;
+      margin: 0 auto 8px;
+      border-radius: 20px;
+      border: 2px solid var(--primary);
+      background: #fff;
+      overflow: hidden;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: center center;
+    }
+
+    .avatar-hint {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px;
+    }
+
+    .sliders {
+      display: grid;
+      gap: 5px;
+      margin-top: 6px;
+      text-align: left;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .sliders input[type="range"] { width: 100%; accent-color: var(--primary); }
+
+    .fields-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 14px;
+      align-content: start;
     }
 
     .field label {
       display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .field input, .field select {
       width: 100%;
-      padding: 9px 11px;
+      padding: 10px 12px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       background: #fff;
+    }
+
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fffcf9;
     }
 
     .toolbar {
@@ -311,15 +418,69 @@
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin: 16px 0 14px;
     }
 
-    .search-input {
-      min-width: 220px;
-      padding: 8px 12px;
+    .input-ctrl {
+      padding: 9px 12px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
+      min-width: 210px;
+    }
+
+    .id-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 14px;
+    }
+
+    .id-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fffdf9;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .id-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .id-photo {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1.5px solid var(--primary);
+      background: #f3ece4;
+      flex-shrink: 0;
+    }
+
+    .id-meta {
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: grid;
+      gap: 3px;
+    }
+
+    .id-proof-thumb {
+      width: 100%;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .id-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
     }
 
     .table-wrap {
@@ -331,336 +492,366 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.86rem;
       min-width: 720px;
+      font-size: 0.88rem;
     }
 
     th, td {
-      padding: 10px 12px;
-      border-bottom: 1px solid #f0e6dc;
+      padding: 11px 12px;
+      border-bottom: 1px solid #f1e7dc;
       text-align: left;
     }
 
     th {
-      background: #fff3e6;
-      font-weight: 700;
-      color: #5c2408;
+      background: #fff5eb;
+      color: #7c2d12;
+      font-weight: 800;
     }
 
-    .badge-paid {
-      background: var(--success-bg);
-      color: var(--success);
-      padding: 3px 9px;
+    .tag {
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 700;
       display: inline-block;
     }
+    .tag-paid { background: var(--green-bg); color: var(--green); }
+    .tag-partial { background: var(--amber-bg); color: var(--amber); }
+    .tag-pending { background: var(--red-bg); color: var(--red); }
 
-    .badge-partial {
-      background: var(--warn-bg);
-      color: var(--warn);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      display: inline-block;
-    }
-
-    .badge-pending {
-      background: var(--danger-bg);
-      color: var(--danger);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      display: inline-block;
-    }
-
-    .modal-backdrop {
+    .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 18, 24, 0.58);
+      background: rgba(15, 23, 42, 0.55);
       z-index: 100;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
+    .modal.open { display: flex; }
 
-    .modal-backdrop.open { display: flex; }
-
-    .modal-card {
+    .modal-box {
       background: #fff;
       border-radius: 18px;
-      max-width: 540px;
+      max-width: 500px;
       width: 100%;
       padding: 20px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.25);
     }
 
-    .modal-actions {
+    .modal-foot {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
     @media print {
-      .app-header, .status-bar, .tabs, .no-print { display: none !important; }
-      .panel { display: block !important; border: none; box-shadow: none; }
+      .topbar, .guard-bar, .nav-tabs, .no-print { display: none !important; }
+      .section-box { display: block !important; border: none; }
     }
   </style>
 </head>
 <body>
 
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="brand-box">
-        <div class="logo-badge" aria-hidden="true">
-          <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
-            <circle cx="18" cy="18" r="15" stroke="#FFE082" stroke-width="2.2"/>
-            <path d="M18 8C14.5 8 12 10.7 12 14C12 16.5 13.7 18.2 16 19C12.8 19.6 10.5 22 10.5 25C10.5 26.8 12 28 14 28H22C24 28 25.5 26.8 25.5 25C25.5 22 23.2 19.6 20 19C22.3 18.2 24 16.5 24 14C24 10.7 21.5 8 18 8Z" fill="#FFE082"/>
-            <circle cx="18" cy="6" r="2" fill="#FFF"/>
+  <div class="toast" id="saveToast"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="ganesh-emblem" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="21" stroke="#FDE68A" stroke-width="2"/>
+            <path d="M24 10C19.5 10 16 13.4 16 17.8C16 21 18.2 23.4 21 24.4C17.2 25.4 14.5 28.4 14.5 32.2C14.5 34.8 16.5 36.5 19.2 36.5H28.8C31.5 36.5 33.5 34.8 33.5 32.2C33.5 28.4 30.8 25.4 27 24.4C29.8 23.4 32 21 32 17.8C32 13.4 28.5 10 24 10Z" fill="#FDE68A"/>
+            <path d="M24 22C24 26.5 27.5 27.5 27.5 30.5C27.5 32.2 26 33.2 24.5 33.2" stroke="#9C2B06" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="24" cy="7" r="2.2" fill="#FFF"/>
           </svg>
         </div>
         <div>
-          <div class="app-title" id="uiSamitiTitle">Ganesh Puja Samiti</div>
-          <div class="app-subtitle" id="uiSamitiAddress">Kathra (Golra Tol), Ward No. 08, Manigachhi, Darbhanga, Bihar - 847423</div>
-          <span class="room-pill" id="uiRoomCode">Room Code: KATHRA-GANESH-PUJA</span>
+          <div class="samiti-name" id="hdrTitle">Ganesh Puja Samiti</div>
+          <div class="samiti-addr" id="hdrAddr">Kathra (Golra Tol), Ward No. 08, Manigachhi, Darbhanga, Bihar - 847423</div>
+          <span class="room-tag" id="hdrRoom">KATHRA-GANESH-PUJA</span>
         </div>
       </div>
 
-      <div class="header-actions no-print">
-        <button class="btn btn-light" onclick="openAddressModal()" id="btnEditAddress">📍 पता / विवरण बदलें</button>
-        <button class="btn btn-outline" onclick="toggleLang()" id="btnLang">🌐 English / हिंदी</button>
-        <button class="btn btn-green" onclick="shareWhatsApp()" id="btnWhatsApp">💬 WhatsApp</button>
-        <button class="btn btn-blue" onclick="window.print()" id="btnPrint">🖨️ PDF / प्रिंट</button>
-        <button class="btn btn-dark" onclick="exportCSV()" id="btnCsv">📥 Excel (CSV)</button>
+      <div class="actions no-print">
+        <button class="btn btn-white" onclick="openConfigModal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+            <line x1="9" y1="3" x2="9" y2="18"/>
+            <line x1="15" y1="6" x2="15" y2="21"/>
+          </svg>
+          <span id="txtEditPlace"></span>
+        </button>
+
+        <button class="btn btn-glass" onclick="toggleLanguage()" id="btnLangSwitch"></button>
+
+        <button class="btn btn-wa" onclick="shareWhatsApp()">
+          <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor">
+            <path d="M16.04 3C8.86 3 3.04 8.82 3.04 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75A12.94 12.94 0 0 0 16.04 29C23.22 29 29.04 23.18 29.04 16S23.22 3 16.04 3zm7.56 18.37c-.32.9-1.86 1.72-2.57 1.83-.66.1-1.5.14-2.42-.15-.56-.18-1.28-.42-2.2-.82-3.87-1.67-6.4-5.57-6.59-5.83-.19-.26-1.57-2.09-1.57-3.98 0-1.9.99-2.83 1.35-3.22.35-.39.77-.49 1.03-.49.26 0 .51 0 .74.01.24.01.56-.09.87.66.32.77 1.09 2.66 1.19 2.85.1.19.16.42.03.68-.13.26-.19.42-.39.64-.19.23-.41.5-.58.68-.19.19-.39.4-.17.78.23.39 1 1.65 2.15 2.67 1.48 1.32 2.72 1.73 3.11 1.92.39.19.61.16.84-.1.23-.26.97-1.13 1.23-1.52.26-.39.51-.32.87-.19.35.13 2.25 1.06 2.64 1.25.39.19.64.29.74.45.1.16.1.93-.22 1.83z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </button>
+
+        <button class="btn btn-blue" onclick="window.print()" id="txtPrintBtn"></button>
+        <button class="btn btn-dark" onclick="exportCSV()" id="txtCsvBtn"></button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <div class="status-bar no-print">
-      <div class="status-left">
-        <span class="chip chip-view" id="modeBadge">👁️ View Mode (सिर्फ़ देखें — बिना PIN सब दिखता है)</span>
-        <span class="chip chip-sync" id="syncStatus">💾 Local + Cloud Ready</span>
+  <main class="wrap">
+    <div class="guard-bar no-print">
+      <div class="guard-left">
+        <span class="state-badge state-view" id="modeBadge"></span>
+        <button class="btn btn-sm-edit" onclick="downloadBackupFile()" id="btnBackup"></button>
+        <button class="btn btn-sm-edit" onclick="document.getElementById('restoreFile').click()" id="btnRestore"></button>
+        <input type="file" id="restoreFile" accept=".json" hidden onchange="restoreBackupFile(event)" />
       </div>
 
-      <div class="pin-box">
-        <input type="password" id="pinInput" placeholder="PIN (2026)" maxlength="8" />
-        <button class="btn btn-primary" onclick="handlePinAction()" id="btnPinToggle">🔓 Unlock Edit (PIN: 2026)</button>
+      <div class="pass-controls">
+        <input type="password" id="passcodeInput" maxlength="8" />
+        <button class="btn btn-primary" onclick="togglePasscodeAccess()" id="btnPassAction"></button>
       </div>
     </div>
 
-    <section class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label" id="lblTotalMembers">कुल सदस्य (Members)</div>
-        <div class="stat-value" id="statMembers">0</div>
-        <div class="stat-sub" id="statMemberBreakdown">Full Paid: 0 | Pending: 0</div>
+    <section class="five-boxes">
+      <div class="box-card">
+        <div class="lbl" id="box1Lbl"></div>
+        <div class="val" id="box1Val">0</div>
       </div>
 
-      <div class="stat-card">
-        <div class="stat-label" id="lblTotalChanda">कुल जमा चंदा (Donations)</div>
-        <div class="stat-value" style="color: var(--success);" id="statChanda">₹0</div>
-        <div class="stat-sub" id="statTargetInfo">तय लक्ष्य: ₹0</div>
+      <div class="box-card">
+        <div class="lbl" id="box2Lbl"></div>
+        <div class="val val-green"><span class="inr-icon">₹</span><span id="box2Val">0</span></div>
       </div>
 
-      <div class="stat-card">
-        <div class="stat-label" id="lblPendingChanda">कुल बकाया चंदा (Pending)</div>
-        <div class="stat-value" style="color: var(--danger);" id="statPending">₹0</div>
-        <div class="stat-sub" id="statPendingCount">बकाया सदस्य: 0</div>
+      <div class="box-card">
+        <div class="lbl" id="box3Lbl"></div>
+        <div class="val" style="margin-top:6px;">
+          <span class="inr-icon">₹</span>
+          <input type="number" min="0" class="inline-total-input" id="box3TotalInput" onchange="updateManualTotal(this.value)" onkeydown="if(event.key==='Enter'){this.blur();updateManualTotal(this.value);}" />
+        </div>
       </div>
 
-      <div class="stat-card">
-        <div class="stat-label" id="lblTotalExpense">चंदे में से खर्च (Expenses)</div>
-        <div class="stat-value" style="color: var(--warn);" id="statExpense">₹0</div>
-        <div class="stat-sub" id="statExpenseCount">खर्च एंट्री: 0</div>
+      <div class="box-card">
+        <div class="lbl" id="box4Lbl"></div>
+        <div class="val val-green"><span class="inr-icon">₹</span><span id="box4Val">0</span></div>
       </div>
 
-      <div class="stat-card">
-        <div class="stat-label" id="lblBalance">बाकी शेष (Balance)</div>
-        <div class="stat-value" style="color: var(--info);" id="statBalance">₹0</div>
-        <div class="stat-sub" id="statBalanceNote">जमा चंदा − खर्च</div>
+      <div class="box-card">
+        <div class="lbl" id="box5Lbl"></div>
+        <div class="val val-amber"><span class="inr-icon">₹</span><span id="box5Val">0</span></div>
       </div>
     </section>
 
-    <nav class="tabs no-print">
-      <button class="tab-btn active" data-tab="members" onclick="switchTab('members')" id="tabMembers">👥 सदस्य और बकाया (Members & Pending)</button>
-      <button class="tab-btn" data-tab="donations" onclick="switchTab('donations')" id="tabDonations">🙏 चंदा जमा (Donations)</button>
-      <button class="tab-btn" data-tab="expenses" onclick="switchTab('expenses')" id="tabExpenses">🧾 चंदा खर्च (Expenses)</button>
+    <nav class="nav-tabs no-print">
+      <button class="nav-tab active" data-tab="members" onclick="openTab('members')" id="tabBtnMembers"></button>
+      <button class="nav-tab" data-tab="chanda" onclick="openTab('chanda')" id="tabBtnChanda"></button>
+      <button class="nav-tab" data-tab="expenses" onclick="openTab('expenses')" id="tabBtnExpenses"></button>
     </nav>
 
-    <!-- TAB 1: MEMBERS & PENDING -->
-    <section class="panel active" id="panel-members">
-      <h2 class="panel-title" id="titleMemberForm">सदस्य जोड़ें / चंदा बकाया व तारीख अपडेट करें</h2>
-      <form onsubmit="addOrUpdateMember(event)">
-        <div class="form-grid">
-          <div class="field">
-            <label for="mName" id="lblMName">सदस्य का नाम *</label>
-            <input type="text" id="mName" required placeholder="जैसे: राम आशीष / बिंदे" />
+    <section class="section-box active" id="sec-members">
+      <div class="section-head">
+        <h2 id="headMemberSec"></h2>
+        <span class="date-pill" id="topListDate"></span>
+      </div>
+
+      <form id="memberForm" onsubmit="saveMember(event)">
+        <div class="member-builder">
+          <div class="photo-studio">
+            <div class="avatar-frame" onclick="document.getElementById('mPhotoFile').click()" id="avatarBox">
+              <div class="avatar-hint" id="avatarHint"></div>
+            </div>
+            <input type="file" id="mPhotoFile" accept="image/*" hidden onchange="handleMemberPhoto(event)" />
+
+            <div class="sliders">
+              <label><span id="lblZoom"></span>
+                <input type="range" id="photoZoom" min="1" max="2.4" step="0.05" value="1" oninput="updatePreviewTransform()" />
+              </label>
+              <label><span id="lblPosX"></span>
+                <input type="range" id="photoX" min="-40" max="40" step="1" value="0" oninput="updatePreviewTransform()" />
+              </label>
+              <label><span id="lblPosY"></span>
+                <input type="range" id="photoY" min="-40" max="40" step="1" value="0" oninput="updatePreviewTransform()" />
+              </label>
+            </div>
           </div>
-          <div class="field">
-            <label for="mPhone" id="lblMPhone">मोबाइल / घर विवरण</label>
-            <input type="text" id="mPhone" placeholder="जैसे: वार्ड 08 / मोबाइल" />
-          </div>
-          <div class="field">
-            <label for="mTarget" id="lblMTarget">तय चंदा राशि (₹) *</label>
-            <input type="number" id="mTarget" min="0" required placeholder="जैसे: 500" />
-          </div>
-          <div class="field">
-            <label for="mPaid" id="lblMPaid">अब तक जमा चंदा (₹) *</label>
-            <input type="number" id="mPaid" min="0" required placeholder="जैसे: 500 या 200" />
-          </div>
-          <div class="field">
-            <label for="mDate" id="lblMDate">जमा / बकाया तारीख (Date) *</label>
-            <input type="date" id="mDate" required />
-          </div>
-          <div class="field">
-            <label for="mDueDate" id="lblMDueDate">बकाया वादा तारीख (Due Date)</label>
-            <input type="date" id="mDueDate" />
-          </div>
-          <div class="field">
-            <label for="mNote" id="lblMNote">नोट / विवरण</label>
-            <input type="text" id="mNote" placeholder="जैसे: पूरा जमा / आधा बाकी" />
+
+          <div class="fields-grid">
+            <div class="field">
+              <label for="mName" id="lblMName"></label>
+              <input type="text" id="mName" enterkeyhint="next" onkeydown="handleEnterNext(event, 'mPhone')" />
+            </div>
+
+            <div class="field">
+              <label for="mPhone" id="lblMPhone"></label>
+              <input type="tel" id="mPhone" enterkeyhint="next" onkeydown="handleEnterNext(event, 'mDate')" />
+            </div>
+
+            <div class="field">
+              <label for="mDate" id="lblMDate"></label>
+              <input type="date" id="mDate" onkeydown="handleEnterSubmit(event, 'memberForm')" />
+            </div>
+
+            <div class="field">
+              <label for="mIdProof" id="lblMIdProof"></label>
+              <input type="file" id="mIdProof" accept="image/*" onchange="handleIdProofPhoto(event)" />
+            </div>
+
+            <div class="field" style="display:flex;align-items:end;">
+              <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;padding:12px;">
+                <span id="btnAddMemberTxt"></span>
+              </button>
+            </div>
           </div>
         </div>
-        <button type="submit" class="btn btn-primary" id="btnSaveMember">➕ सदस्य सेव करें (PIN: 2026)</button>
       </form>
 
-      <hr style="margin: 18px 0; border: none; border-top: 1px solid var(--border);" />
-
-      <div class="toolbar">
-        <input type="text" class="search-input" id="searchMember" oninput="renderAll()" placeholder="🔍 नाम या स्थिति (Paid / Pending) खोजें..." />
-        <select class="search-input" id="filterStatus" onchange="renderAll()" style="min-width: 170px;">
-          <option value="ALL">सभी सदस्य (All)</option>
-          <option value="PAID">फुल पेमेंट (Full Paid)</option>
-          <option value="PARTIAL">आधा जमा / बाकी (Partial Pending)</option>
-          <option value="PENDING">बिल्कुल बकाया (Full Pending)</option>
-        </select>
+      <div class="toolbar no-print">
+        <input type="text" class="input-ctrl" id="searchMemberBox" oninput="renderAll()" />
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>नाम (Name)</th>
-              <th>विवरण</th>
-              <th>तय चंदा</th>
-              <th>जमा राशि</th>
-              <th>बकाया (Pending)</th>
-              <th>स्थिति (Status)</th>
-              <th>तारीख / Due Date</th>
-              <th class="no-print">कार्रवाई</th>
-            </tr>
-          </thead>
-          <tbody id="memberTableBody"></tbody>
-        </table>
-      </div>
+      <div class="id-cards-grid" id="memberCardsContainer"></div>
     </section>
 
-    <!-- TAB 2: DONATIONS -->
-    <section class="panel" id="panel-donations">
-      <h2 class="panel-title" id="titleDonationForm">नया चंदा जमा दर्ज करें</h2>
-      <form onsubmit="addDonation(event)">
-        <div class="form-grid">
+    <section class="section-box" id="sec-chanda">
+      <div class="section-head">
+        <h2 id="headChandaSec"></h2>
+        <span class="date-pill" id="chandaTopDate"></span>
+      </div>
+
+      <form id="chandaForm" onsubmit="saveChandaEntry(event)">
+        <div class="fields-grid">
           <div class="field">
-            <label for="dName">दाता / सदस्य का नाम *</label>
-            <input type="text" id="dName" required placeholder="नाम लिखें" />
+            <label for="cName" id="lblCName"></label>
+            <input type="text" id="cName" list="memberNamesList" enterkeyhint="next" onkeydown="handleEnterNext(event, 'cTarget')" />
+            <datalist id="memberNamesList"></datalist>
           </div>
+
           <div class="field">
-            <label for="dAmount">राशि (₹) *</label>
-            <input type="number" id="dAmount" min="1" required placeholder="₹ राशि" />
+            <label for="cTarget" id="lblCTarget"></label>
+            <input type="number" id="cTarget" min="0" enterkeyhint="next" onkeydown="handleEnterNext(event, 'cPaid')" />
           </div>
+
           <div class="field">
-            <label for="dMode">माध्यम (Mode)</label>
-            <select id="dMode">
+            <label for="cPaid" id="lblCPaid"></label>
+            <input type="number" id="cPaid" min="0" enterkeyhint="next" onkeydown="handleEnterNext(event, 'cNote')" />
+          </div>
+
+          <div class="field">
+            <label for="cMode" id="lblCMode"></label>
+            <select id="cMode">
               <option value="Cash">Cash</option>
               <option value="UPI">UPI</option>
               <option value="Bank">Bank</option>
             </select>
           </div>
+
           <div class="field">
-            <label for="dDate">तारीख (Date) *</label>
-            <input type="date" id="dDate" required />
+            <label for="cDate" id="lblCDate"></label>
+            <input type="date" id="cDate" />
           </div>
+
           <div class="field">
-            <label for="dNote">विवरण (Note)</label>
-            <input type="text" id="dNote" placeholder="जैसे: चंदा रसीद / घर चंदा" />
+            <label for="cDueDate" id="lblCDueDate"></label>
+            <input type="date" id="cDueDate" />
+          </div>
+
+          <div class="field">
+            <label for="cNote" id="lblCNote"></label>
+            <input type="text" id="cNote" enterkeyhint="done" onkeydown="handleEnterSubmit(event, 'chandaForm')" />
+          </div>
+
+          <div class="field" style="display:flex;align-items:end;">
+            <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;padding:12px;">
+              <span id="btnAddChandaTxt"></span>
+            </button>
           </div>
         </div>
-        <button type="submit" class="btn btn-primary">🙏 चंदा सेव करें (PIN: 2026)</button>
       </form>
 
-      <div class="toolbar" style="margin-top: 16px;">
-        <input type="text" class="search-input" id="searchDonation" oninput="renderAll()" placeholder="🔍 चंदा सूची में खोजें..." />
+      <div class="toolbar no-print">
+        <input type="text" class="input-ctrl" id="searchChandaBox" oninput="renderAll()" />
+        <select class="input-ctrl" id="filterChandaStatus" onchange="renderAll()"></select>
       </div>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>तारीख</th>
-              <th>दाता / सदस्य</th>
-              <th>माध्यम</th>
-              <th>विवरण</th>
-              <th>राशि (₹)</th>
-              <th class="no-print">कार्रवाई</th>
+              <th id="thCName"></th>
+              <th id="thCTarget"></th>
+              <th id="thCPaid"></th>
+              <th id="thCPending"></th>
+              <th id="thCStatus"></th>
+              <th id="thCDate"></th>
+              <th class="no-print" id="thCAct"></th>
             </tr>
           </thead>
-          <tbody id="donationTableBody"></tbody>
+          <tbody id="chandaTableBody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- TAB 3: EXPENSES -->
-    <section class="panel" id="panel-expenses">
-      <h2 class="panel-title" id="titleExpenseForm">चंदे में से हुआ खर्च दर्ज करें</h2>
-      <form onsubmit="addExpense(event)">
-        <div class="form-grid">
+    <section class="section-box" id="sec-expenses">
+      <div class="section-head">
+        <h2 id="headExpSec"></h2>
+        <span class="date-pill" id="expTopDate"></span>
+      </div>
+
+      <form id="expenseForm" onsubmit="saveExpenseEntry(event)">
+        <div class="fields-grid">
           <div class="field">
-            <label for="eTitle">खर्च का विवरण *</label>
-            <input type="text" id="eTitle" required placeholder="जैसे: पंडाल / प्रसाद / लाइट" />
+            <label for="eTitle" id="lblETitle"></label>
+            <input type="text" id="eTitle" enterkeyhint="next" onkeydown="handleEnterNext(event, 'eAmount')" />
           </div>
+
           <div class="field">
-            <label for="eAmount">खर्च राशि (₹) *</label>
-            <input type="number" id="eAmount" min="1" required placeholder="₹ खर्च" />
+            <label for="eAmount" id="lblEAmount"></label>
+            <input type="number" id="eAmount" min="0" enterkeyhint="next" onkeydown="handleEnterNext(event, 'eDate')" />
           </div>
+
           <div class="field">
-            <label for="eMode">माध्यम (Mode)</label>
+            <label for="eDate" id="lblEDate"></label>
+            <input type="date" id="eDate" onkeydown="handleEnterNext(event, 'eNote')" />
+          </div>
+
+          <div class="field">
+            <label for="eMode" id="lblEMode"></label>
             <select id="eMode">
               <option value="Cash">Cash</option>
               <option value="UPI">UPI</option>
               <option value="Bank">Bank</option>
             </select>
           </div>
+
           <div class="field">
-            <label for="eDate">तारीख (Date) *</label>
-            <input type="date" id="eDate" required />
+            <label for="eNote" id="lblENote"></label>
+            <input type="text" id="eNote" enterkeyhint="done" onkeydown="handleEnterSubmit(event, 'expenseForm')" />
           </div>
-          <div class="field">
-            <label for="eNote">अतिरिक्त नोट</label>
-            <input type="text" id="eNote" placeholder="बिल या रसीद विवरण" />
+
+          <div class="field" style="display:flex;align-items:end;">
+            <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;padding:12px;">
+              <span id="btnAddExpTxt"></span>
+            </button>
           </div>
         </div>
-        <button type="submit" class="btn btn-primary">🧾 खर्च सेव करें (PIN: 2026)</button>
       </form>
 
-      <div class="toolbar" style="margin-top: 16px;">
-        <input type="text" class="search-input" id="searchExpense" oninput="renderAll()" placeholder="🔍 खर्च सूची में खोजें..." />
+      <div class="toolbar no-print">
+        <input type="text" class="input-ctrl" id="searchExpBox" oninput="renderAll()" />
       </div>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>तारीख</th>
-              <th>खर्च विवरण</th>
-              <th>माध्यम</th>
-              <th>नोट</th>
-              <th>राशि (₹)</th>
-              <th class="no-print">कार्रवाई</th>
+              <th id="thEDate"></th>
+              <th id="thETitle"></th>
+              <th id="thEMode"></th>
+              <th id="thENote"></th>
+              <th id="thEAmount"></th>
+              <th class="no-print" id="thEAct"></th>
             </tr>
           </thead>
           <tbody id="expenseTableBody"></tbody>
@@ -669,410 +860,938 @@
     </section>
   </main>
 
-  <!-- MODAL: EDIT SAMITI NAME & ADDRESS -->
-  <div class="modal-backdrop" id="addressModal">
-    <div class="modal-card">
-      <h3 style="margin-bottom: 12px; color: var(--primary-dark);">📍 समिति का नाम, पता और रूम कोड बदलें</h3>
-      <div class="form-grid" style="grid-template-columns: 1fr;">
+  <div class="modal" id="cfgModal">
+    <div class="modal-box">
+      <h3 style="margin-bottom:14px;color:var(--primary-deep);" id="modalCfgTitle"></h3>
+      <div class="fields-grid" style="grid-template-columns:1fr;">
         <div class="field">
-          <label>समिति का नाम (Samiti Name)</label>
-          <input type="text" id="cfgName" />
+          <label id="lblCfgName"></label>
+          <input type="text" id="inCfgName" />
         </div>
         <div class="field">
-          <label>पूरा पता (Address / Village / Ward / PIN)</label>
-          <input type="text" id="cfgAddress" />
+          <label id="lblCfgAddr"></label>
+          <input type="text" id="inCfgAddr" />
         </div>
         <div class="field">
-          <label>रूम / समिति कोड (Room Code)</label>
-          <input type="text" id="cfgRoom" />
+          <label id="lblCfgRoom"></label>
+          <input type="text" id="inCfgRoom" />
         </div>
       </div>
-      <div class="modal-actions">
-        <button class="btn" style="background:#e9ecef;" onclick="closeAddressModal()">रद्द करें</button>
-        <button class="btn btn-primary" onclick="saveSamitiConfig()">💾 सेव करें (PIN: 2026)</button>
+      <div class="modal-foot">
+        <button class="btn" style="background:#e5e7eb;" onclick="closeConfigModal()" id="btnCfgCancel"></button>
+        <button class="btn btn-green" onclick="applyConfig()" id="btnCfgSave"></button>
       </div>
     </div>
   </div>
 
+  <div class="modal" id="imgModal" onclick="this.classList.remove('open')">
+    <div class="modal-box" style="max-width:440px;text-align:center;">
+      <img id="imgModalPreview" src="" alt="" style="max-width:100%;border-radius:12px;" />
+    </div>
+  </div>
+
   <script>
-    const ADMIN_PIN = "2026";
-    const STORAGE_KEY = "ganesh_puja_samiti_v2";
-    let isUnlocked = false;
+    const DB_NAME = "GaneshPujaSamitiDB";
+    const STORE_NAME = "appData";
+    const FALLBACK_KEY = "ganesh_puja_samiti_v6";
+    // Private operator passcode (kept out of visible UI labels/placeholders)
+    const PRIVATE_PASSCODE = "2026";
+
+    let db = null;
+    let editAllowed = false;
     let lang = "hi";
+    let editingMemberId = null;
+    let editingChandaId = null;
+    let editingExpenseId = null;
+    let draftPhoto = "";
+    let draftIdProof = "";
 
-    const todayStr = () => new Date().toISOString().split("T")[0];
+    const TEXT = {
+      hi: {
+        editPlace: "पता बदलें",
+        langSwitch: "English",
+        printBtn: "प्रिंट",
+        csvBtn: "एक्सेल",
+        viewOnly: "देखने की सुविधा",
+        editOpen: "बदलाव की अनुमति चालू",
+        passPh: "पासकोड",
+        unlockBtn: "खोलें",
+        lockBtn: "बंद करें",
+        wrongPass: "पासकोड सही नहीं है।",
+        askPass: "बदलाव करने के लिए पासकोड डालें:",
+        backupBtn: "बैकअप सेव",
+        restoreBtn: "डेटा वापस लाएँ",
+        savedToast: "✓ सेव हो गया",
+        needInfo: "कृपया नाम या नंबर लिखें",
+        needItem: "कृपया सामान या राशि लिखें",
+        box1: "जुड़े सदस्य",
+        box2: "जमा राशि",
+        box3: "कुल मिलाकर राशि",
+        box4: "जमा उपलब्ध राशि",
+        box5: "खर्च",
+        tabMembers: "सदस्य",
+        tabChanda: "चंदा व पेंडिंग",
+        tabExpenses: "सामान खर्च",
+        headMember: "सदस्य जोड़ें",
+        datePrefix: "तारीख:",
+        avatarHint: "फोटो चुनें",
+        zoom: "आकार",
+        posX: "बाएँ-दाएँ",
+        posY: "ऊपर-नीचे",
+        mName: "नाम",
+        mPhone: "नंबर",
+        mDate: "तारीख",
+        mIdProof: "आईडी प्रूफ",
+        addMemberBtn: "सेव करें",
+        updateMemberBtn: "अपडेट सेव करें",
+        searchMemberPh: "नाम या नंबर खोजें",
+        viewIdProof: "आईडी प्रूफ",
+        editBtn: "बदलें",
+        delBtn: "हटाएं",
+        headChanda: "चंदा व पेंडिंग",
+        cName: "नाम",
+        cTarget: "तय राशि",
+        cPaid: "जमा राशि",
+        cMode: "माध्यम",
+        cDate: "तारीख",
+        cDueDate: "वादा तारीख",
+        cNote: "विवरण",
+        addChandaBtn: "सेव करें",
+        updateChandaBtn: "अपडेट सेव करें",
+        searchChandaPh: "नाम खोजें",
+        filterAll: "सभी",
+        filterPaid: "पूरा जमा",
+        filterPartial: "आधा पेंडिंग",
+        filterPending: "पेंडिंग",
+        statusPaid: "पूरा जमा",
+        statusPartial: "आधा पेंडिंग",
+        statusPending: "पेंडिंग",
+        thName: "नाम",
+        thTarget: "तय राशि",
+        thPaid: "जमा राशि",
+        thPending: "पेंडिंग",
+        thStatus: "स्थिति",
+        thDate: "तारीख",
+        thAct: "कार्रवाई",
+        headExp: "सामान खर्च सूची",
+        eTitle: "सामान / खर्च विवरण",
+        eAmount: "राशि",
+        eMode: "माध्यम",
+        eDate: "तारीख",
+        eNote: "नोट",
+        addExpBtn: "खर्च सेव करें",
+        updateExpBtn: "खर्च अपडेट करें",
+        searchExpPh: "सामान या तारीख खोजें",
+        cfgTitle: "समिति विवरण बदलें",
+        cfgName: "समिति का नाम",
+        cfgAddr: "पूरा पता",
+        cfgRoom: "कोड",
+        cancel: "रद्द करें",
+        save: "सेव करें"
+      },
+      en: {
+        editPlace: "Edit Address",
+        langSwitch: "हिंदी",
+        printBtn: "Print",
+        csvBtn: "Excel",
+        viewOnly: "View Access",
+        editOpen: "Edit Access Active",
+        passPh: "Passcode",
+        unlockBtn: "Unlock",
+        lockBtn: "Lock",
+        wrongPass: "Invalid passcode.",
+        askPass: "Enter passcode to save changes:",
+        backupBtn: "Save Backup",
+        restoreBtn: "Restore Data",
+        savedToast: "✓ Saved",
+        needInfo: "Enter name or number",
+        needItem: "Enter item or amount",
+        box1: "Members",
+        box2: "Collected",
+        box3: "Combined Total",
+        box4: "Available Balance",
+        box5: "Expenses",
+        tabMembers: "Members",
+        tabChanda: "Chanda & Pending",
+        tabExpenses: "Item Expenses",
+        headMember: "Add Member",
+        datePrefix: "Date:",
+        avatarHint: "Select Photo",
+        zoom: "Size",
+        posX: "Left-Right",
+        posY: "Up-Down",
+        mName: "Name",
+        mPhone: "Number",
+        mDate: "Date",
+        mIdProof: "ID Proof",
+        addMemberBtn: "Save",
+        updateMemberBtn: "Save Update",
+        searchMemberPh: "Search name or number",
+        viewIdProof: "ID Proof",
+        editBtn: "Edit",
+        delBtn: "Delete",
+        headChanda: "Chanda & Pending",
+        cName: "Name",
+        cTarget: "Fixed Amount",
+        cPaid: "Paid Amount",
+        cMode: "Mode",
+        cDate: "Date",
+        cDueDate: "Due Date",
+        cNote: "Note",
+        addChandaBtn: "Save",
+        updateChandaBtn: "Save Update",
+        searchChandaPh: "Search name",
+        filterAll: "All",
+        filterPaid: "Full Paid",
+        filterPartial: "Partial Pending",
+        filterPending: "Pending",
+        statusPaid: "Full Paid",
+        statusPartial: "Partial Pending",
+        statusPending: "Pending",
+        thName: "Name",
+        thTarget: "Fixed Amount",
+        thPaid: "Paid Amount",
+        thPending: "Pending",
+        thStatus: "Status",
+        thDate: "Date",
+        thAct: "Action",
+        headExp: "Item Expense List",
+        eTitle: "Item / Expense",
+        eAmount: "Amount",
+        eMode: "Mode",
+        eDate: "Date",
+        eNote: "Note",
+        addExpBtn: "Save Expense",
+        updateExpBtn: "Update Expense",
+        searchExpPh: "Search item or date",
+        cfgTitle: "Edit Samiti Details",
+        cfgName: "Samiti Name",
+        cfgAddr: "Full Address",
+        cfgRoom: "Code",
+        cancel: "Cancel",
+        save: "Save"
+      }
+    };
 
-    let state = {
+    const todayISO = () => new Date().toISOString().split("T")[0];
+
+    let data = {
       config: {
         name: "Ganesh Puja Samiti",
         address: "Kathra (Golra Tol), Ward No. 08, Manigachhi, Darbhanga, Bihar - 847423",
-        roomCode: "KATHRA-GANESH-PUJA"
+        room: "KATHRA-GANESH-PUJA"
       },
+      manualCombinedTotal: 0,
       members: [],
-      donations: [],
+      chanda: [],
       expenses: []
     };
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state = {
-            config: { ...state.config, ...(parsed.config || {}) },
-            members: Array.isArray(parsed.members) ? parsed.members : [],
-            donations: Array.isArray(parsed.donations) ? parsed.donations : [],
-            expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
-          };
-        }
-      } catch (e) {
-        console.error(e);
-      }
-      document.getElementById("mDate").value = todayStr();
-      document.getElementById("dDate").value = todayStr();
-      document.getElementById("eDate").value = todayStr();
+    function showToast(msg) {
+      const el = document.getElementById("saveToast");
+      el.textContent = msg || TEXT[lang].savedToast;
+      el.classList.add("show");
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => el.classList.remove("show"), 1800);
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      document.getElementById("syncStatus").textContent = "💾 Saved (" + new Date().toLocaleTimeString() + ")";
-    }
-
-    function ensureEditAccess() {
-      if (isUnlocked) return true;
-      const entered = (document.getElementById("pinInput").value || "").trim() || prompt("कृपया Admin PIN (2026) डालें:");
-      if (entered === ADMIN_PIN) {
-        isUnlocked = true;
-        document.getElementById("pinInput").value = "";
-        updateModeUI();
+    function requirePasscode() {
+      if (editAllowed) return true;
+      const t = TEXT[lang];
+      const typed = (document.getElementById("passcodeInput").value || "").trim() || prompt(t.askPass);
+      if (typed === PRIVATE_PASSCODE) {
+        editAllowed = true;
+        document.getElementById("passcodeInput").value = "";
+        applyTexts();
         return true;
       }
-      alert("गलत PIN! लिखने या बदलाव करने के लिए सही PIN (2026) डालें।");
+      alert(t.wrongPass);
       return false;
     }
 
-    function handlePinAction() {
-      if (isUnlocked) {
-        isUnlocked = false;
-        updateModeUI();
+    function togglePasscodeAccess() {
+      if (editAllowed) {
+        editAllowed = false;
+        applyTexts();
         return;
       }
-      const val = (document.getElementById("pinInput").value || "").trim();
-      if (val === ADMIN_PIN) {
-        isUnlocked = true;
-        document.getElementById("pinInput").value = "";
-        updateModeUI();
+      const typed = (document.getElementById("passcodeInput").value || "").trim();
+      if (typed === PRIVATE_PASSCODE) {
+        editAllowed = true;
+        document.getElementById("passcodeInput").value = "";
+        applyTexts();
+        showToast();
       } else {
-        alert("सही PIN 2026 डालें।");
+        alert(TEXT[lang].wrongPass);
       }
     }
 
-    function updateModeUI() {
-      const badge = document.getElementById("modeBadge");
-      const btn = document.getElementById("btnPinToggle");
-      if (isUnlocked) {
-        badge.className = "chip chip-edit";
-        badge.textContent = "✏️ Edit Mode Unlocked (लिखने/बदलाव की अनुमति चालू)";
-        btn.textContent = "🔒 Lock Edit";
-      } else {
-        badge.className = "chip chip-view";
-        badge.textContent = "👁️ View Mode (बिना PIN सब दिखता है — बदलाव पर PIN 2026)";
-        btn.textContent = "🔓 Unlock Edit (PIN: 2026)";
+    function initStorage(cb) {
+      if (!window.indexedDB) {
+        loadFallback();
+        return cb();
+      }
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = e => {
+        const database = e.target.result;
+        if (!database.objectStoreNames.contains(STORE_NAME)) {
+          database.createObjectStore(STORE_NAME);
+        }
+      };
+      req.onsuccess = e => {
+        db = e.target.result;
+        const getReq = db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).get("mainState");
+        getReq.onsuccess = () => {
+          if (getReq.result) {
+            data = {
+              config: { ...data.config, ...(getReq.result.config || {}) },
+              manualCombinedTotal: Number(getReq.result.manualCombinedTotal) || 0,
+              members: Array.isArray(getReq.result.members) ? getReq.result.members : [],
+              chanda: Array.isArray(getReq.result.chanda) ? getReq.result.chanda : [],
+              expenses: Array.isArray(getReq.result.expenses) ? getReq.result.expenses : []
+            };
+          } else {
+            loadFallback();
+          }
+          cb();
+        };
+        getReq.onerror = () => { loadFallback(); cb(); };
+      };
+      req.onerror = () => { loadFallback(); cb(); };
+    }
+
+    function loadFallback() {
+      try {
+        const raw = localStorage.getItem(FALLBACK_KEY) || localStorage.getItem("ganesh_puja_samiti_v5");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          data = {
+            config: { ...data.config, ...(parsed.config || {}) },
+            manualCombinedTotal: Number(parsed.manualCombinedTotal) || 0,
+            members: Array.isArray(parsed.members) ? parsed.members : [],
+            chanda: Array.isArray(parsed.chanda) ? parsed.chanda : [],
+            expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveDB(silent = false) {
+      if (db) {
+        try {
+          db.transaction(STORE_NAME, "readwrite").objectStore(STORE_NAME).put(data, "mainState");
+        } catch (e) {}
+      }
+      try {
+        localStorage.setItem(FALLBACK_KEY, JSON.stringify(data));
+      } catch (e) {}
+      if (!silent) showToast();
+    }
+
+    function handleEnterNext(e, nextId) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const el = document.getElementById(nextId);
+        if (el) el.focus();
       }
     }
 
-    function toggleLang() {
+    function handleEnterSubmit(e, formId) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const f = document.getElementById(formId);
+        if (f) f.requestSubmit();
+      }
+    }
+
+    function updateManualTotal(val) {
+      if (!requirePasscode()) {
+        document.getElementById("box3TotalInput").value = data.manualCombinedTotal || "";
+        return;
+      }
+      data.manualCombinedTotal = Number(val) || 0;
+      saveDB(false);
+    }
+
+    function toggleLanguage() {
       lang = lang === "hi" ? "en" : "hi";
-      document.getElementById("btnLang").textContent = lang === "hi" ? "🌐 English / हिंदी" : "🌐 हिंदी / English";
-      document.getElementById("btnEditAddress").textContent = lang === "hi" ? "📍 पता / विवरण बदलें" : "📍 Edit Address";
-      document.getElementById("lblTotalMembers").textContent = lang === "hi" ? "कुल सदस्य (Members)" : "Total Members";
-      document.getElementById("lblTotalChanda").textContent = lang === "hi" ? "कुल जमा चंदा (Donations)" : "Total Chanda Collected";
-      document.getElementById("lblPendingChanda").textContent = lang === "hi" ? "कुल बकाया चंदा (Pending)" : "Total Pending Chanda";
-      document.getElementById("lblTotalExpense").textContent = lang === "hi" ? "चंदे में से खर्च (Expenses)" : "Expenses from Chanda";
-      document.getElementById("lblBalance").textContent = lang === "hi" ? "बाकी शेष (Balance)" : "Remaining Balance";
+      applyTexts();
       renderAll();
     }
 
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      document.getElementById("panel-" + tabName).classList.add("active");
+    function applyTexts() {
+      const t = TEXT[lang];
+      document.getElementById("txtEditPlace").textContent = t.editPlace;
+      document.getElementById("btnLangSwitch").textContent = t.langSwitch;
+      document.getElementById("txtPrintBtn").textContent = t.printBtn;
+      document.getElementById("txtCsvBtn").textContent = t.csvBtn;
+
+      const badge = document.getElementById("modeBadge");
+      badge.className = "state-badge " + (editAllowed ? "state-edit" : "state-view");
+      badge.textContent = editAllowed ? t.editOpen : t.viewOnly;
+      document.getElementById("passcodeInput").placeholder = t.passPh;
+      document.getElementById("btnPassAction").textContent = editAllowed ? t.lockBtn : t.unlockBtn;
+
+      document.getElementById("btnBackup").textContent = t.backupBtn;
+      document.getElementById("btnRestore").textContent = t.restoreBtn;
+
+      document.getElementById("box1Lbl").textContent = t.box1;
+      document.getElementById("box2Lbl").textContent = t.box2;
+      document.getElementById("box3Lbl").textContent = t.box3;
+      document.getElementById("box4Lbl").textContent = t.box4;
+      document.getElementById("box5Lbl").textContent = t.box5;
+
+      document.getElementById("tabBtnMembers").textContent = t.tabMembers;
+      document.getElementById("tabBtnChanda").textContent = t.tabChanda;
+      document.getElementById("tabBtnExpenses").textContent = t.tabExpenses;
+
+      document.getElementById("headMemberSec").textContent = t.headMember;
+      const dNow = todayISO();
+      document.getElementById("topListDate").textContent = `${t.datePrefix} ${dNow}`;
+      document.getElementById("chandaTopDate").textContent = `${t.datePrefix} ${dNow}`;
+      document.getElementById("expTopDate").textContent = `${t.datePrefix} ${dNow}`;
+
+      const hint = document.getElementById("avatarHint");
+      if (hint) hint.textContent = t.avatarHint;
+      document.getElementById("lblZoom").textContent = t.zoom;
+      document.getElementById("lblPosX").textContent = t.posX;
+      document.getElementById("lblPosY").textContent = t.posY;
+      document.getElementById("lblMName").textContent = t.mName;
+      document.getElementById("lblMPhone").textContent = t.mPhone;
+      document.getElementById("lblMDate").textContent = t.mDate;
+      document.getElementById("lblMIdProof").textContent = t.mIdProof;
+      document.getElementById("btnAddMemberTxt").textContent = editingMemberId ? t.updateMemberBtn : t.addMemberBtn;
+      document.getElementById("searchMemberBox").placeholder = t.searchMemberPh;
+
+      document.getElementById("headChandaSec").textContent = t.headChanda;
+      document.getElementById("lblCName").textContent = t.cName;
+      document.getElementById("lblCTarget").textContent = t.cTarget;
+      document.getElementById("lblCPaid").textContent = t.cPaid;
+      document.getElementById("lblCMode").textContent = t.cMode;
+      document.getElementById("lblCDate").textContent = t.cDate;
+      document.getElementById("lblCDueDate").textContent = t.cDueDate;
+      document.getElementById("lblCNote").textContent = t.cNote;
+      document.getElementById("btnAddChandaTxt").textContent = editingChandaId ? t.updateChandaBtn : t.addChandaBtn;
+      document.getElementById("searchChandaBox").placeholder = t.searchChandaPh;
+
+      const fSel = document.getElementById("filterChandaStatus");
+      const curF = fSel.value || "ALL";
+      fSel.innerHTML = `
+        <option value="ALL">${t.filterAll}</option>
+        <option value="PAID">${t.filterPaid}</option>
+        <option value="PARTIAL">${t.filterPartial}</option>
+        <option value="PENDING">${t.filterPending}</option>
+      `;
+      fSel.value = curF;
+
+      document.getElementById("thCName").textContent = t.thName;
+      document.getElementById("thCTarget").textContent = t.thTarget;
+      document.getElementById("thCPaid").textContent = t.thPaid;
+      document.getElementById("thCPending").textContent = t.thPending;
+      document.getElementById("thCStatus").textContent = t.thStatus;
+      document.getElementById("thCDate").textContent = t.thDate;
+      document.getElementById("thCAct").textContent = t.thAct;
+
+      document.getElementById("headExpSec").textContent = t.headExp;
+      document.getElementById("lblETitle").textContent = t.eTitle;
+      document.getElementById("lblEAmount").textContent = t.eAmount;
+      document.getElementById("lblEMode").textContent = t.eMode;
+      document.getElementById("lblEDate").textContent = t.eDate;
+      document.getElementById("lblENote").textContent = t.eNote;
+      document.getElementById("btnAddExpTxt").textContent = editingExpenseId ? t.updateExpBtn : t.addExpBtn;
+      document.getElementById("searchExpBox").placeholder = t.searchExpPh;
+
+      document.getElementById("thEDate").textContent = t.thDate;
+      document.getElementById("thETitle").textContent = t.eTitle;
+      document.getElementById("thEMode").textContent = t.eMode;
+      document.getElementById("thENote").textContent = t.eNote;
+      document.getElementById("thEAmount").textContent = t.eAmount;
+      document.getElementById("thEAct").textContent = t.thAct;
+
+      document.getElementById("modalCfgTitle").textContent = t.cfgTitle;
+      document.getElementById("lblCfgName").textContent = t.cfgName;
+      document.getElementById("lblCfgAddr").textContent = t.cfgAddr;
+      document.getElementById("lblCfgRoom").textContent = t.cfgRoom;
+      document.getElementById("btnCfgCancel").textContent = t.cancel;
+      document.getElementById("btnCfgSave").textContent = t.save;
     }
 
-    function openAddressModal() {
-      document.getElementById("cfgName").value = state.config.name;
-      document.getElementById("cfgAddress").value = state.config.address;
-      document.getElementById("cfgRoom").value = state.config.roomCode;
-      document.getElementById("addressModal").classList.add("open");
+    function openTab(tab) {
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".section-box").forEach(s => s.classList.remove("active"));
+      document.getElementById("sec-" + tab).classList.add("active");
     }
 
-    function closeAddressModal() {
-      document.getElementById("addressModal").classList.remove("open");
+    function compressFile(file, maxSide, cb) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          cb(canvas.toDataURL("image/jpeg", 0.78));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
-    function saveSamitiConfig() {
-      if (!ensureEditAccess()) return;
-      const name = document.getElementById("cfgName").value.trim();
-      const address = document.getElementById("cfgAddress").value.trim();
-      const roomCode = document.getElementById("cfgRoom").value.trim();
-      if (!name || !address) {
-        alert("कृपया समिति का नाम और पता भरें।");
+    function handleMemberPhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressFile(file, 340, url => { draftPhoto = url; renderAvatarPreview(); });
+    }
+
+    function handleIdProofPhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressFile(file, 460, url => { draftIdProof = url; });
+    }
+
+    function renderAvatarPreview() {
+      const box = document.getElementById("avatarBox");
+      if (!draftPhoto) {
+        box.innerHTML = `<div class="avatar-hint" id="avatarHint">${TEXT[lang].avatarHint}</div>`;
         return;
       }
-      state.config = { name, address, roomCode: roomCode || "SAMITI-ROOM" };
-      saveState();
-      closeAddressModal();
-      renderAll();
+      box.innerHTML = `<img id="previewImg" src="${draftPhoto}" alt="" />`;
+      updatePreviewTransform();
     }
 
-    function getMemberStatus(target, paid) {
-      const t = Number(target) || 0;
-      const p = Number(paid) || 0;
-      const pending = Math.max(0, t - p);
-      if (t > 0 && pending === 0) return { code: "PAID", label: lang === "hi" ? "फुल पेमेंट (Full Paid)" : "Full Paid", cls: "badge-paid", pending: 0 };
-      if (p > 0 && pending > 0) return { code: "PARTIAL", label: lang === "hi" ? "पेंडिंग (Partial Due)" : "Partial Pending", cls: "badge-partial", pending };
-      if (pending > 0) return { code: "PENDING", label: lang === "hi" ? "बकाया पेंडिंग (Pending)" : "Pending", cls: "badge-pending", pending };
-      return { code: "PAID", label: lang === "hi" ? "क्लियर (Cleared)" : "Cleared", cls: "badge-paid", pending: 0 };
+    function updatePreviewTransform() {
+      const img = document.getElementById("previewImg");
+      if (!img) return;
+      const z = document.getElementById("photoZoom").value;
+      const x = document.getElementById("photoX").value;
+      const y = document.getElementById("photoY").value;
+      img.style.transform = `translate(${x}px, ${y}px) scale(${z})`;
     }
 
-    function addOrUpdateMember(e) {
+    function bakeAdjustedAvatar(cb) {
+      if (!draftPhoto) return cb("");
+      const img = new Image();
+      img.onload = () => {
+        const size = 220;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        const z = parseFloat(document.getElementById("photoZoom").value) || 1;
+        const x = (parseFloat(document.getElementById("photoX").value) || 0) * (size / 116);
+        const y = (parseFloat(document.getElementById("photoY").value) || 0) * (size / 116);
+        const ratio = Math.max(size / img.width, size / img.height) * z;
+        const w = img.width * ratio;
+        const h = img.height * ratio;
+        ctx.drawImage(img, (size - w) / 2 + x, (size - h) / 2 + y, w, h);
+        cb(canvas.toDataURL("image/jpeg", 0.8));
+      };
+      img.src = draftPhoto;
+    }
+
+    function saveMember(e) {
       e.preventDefault();
-      if (!ensureEditAccess()) return;
-
+      if (!requirePasscode()) return;
       const name = document.getElementById("mName").value.trim();
       const phone = document.getElementById("mPhone").value.trim();
-      const target = Number(document.getElementById("mTarget").value) || 0;
-      const paid = Number(document.getElementById("mPaid").value) || 0;
-      const date = document.getElementById("mDate").value || todayStr();
-      const dueDate = document.getElementById("mDueDate").value || "-";
-      const note = document.getElementById("mNote").value.trim();
+      if (!name && !phone) {
+        alert(TEXT[lang].needInfo);
+        document.getElementById("mName").focus();
+        return;
+      }
+      const date = document.getElementById("mDate").value || todayISO();
 
-      const idx = state.members.findIndex(m => m.name.toLowerCase() === name.toLowerCase());
-      const item = { id: idx >= 0 ? state.members[idx].id : Date.now(), name, phone, target, paid, date, dueDate, note };
+      bakeAdjustedAvatar(finalPhoto => {
+        if (editingMemberId) {
+          const idx = data.members.findIndex(m => m.id === editingMemberId);
+          if (idx >= 0) {
+            data.members[idx] = {
+              ...data.members[idx],
+              name: name || "-",
+              phone: phone || "-",
+              date,
+              photo: finalPhoto || data.members[idx].photo,
+              idProof: draftIdProof || data.members[idx].idProof
+            };
+          }
+          editingMemberId = null;
+        } else {
+          data.members.unshift({
+            id: Date.now(),
+            name: name || "-",
+            phone: phone || "-",
+            date,
+            photo: finalPhoto,
+            idProof: draftIdProof
+          });
+        }
 
-      if (idx >= 0) {
-        state.members[idx] = item;
-      } else {
-        state.members.unshift(item);
+        saveDB();
+        document.getElementById("memberForm").reset();
+        draftPhoto = "";
+        draftIdProof = "";
+        document.getElementById("photoZoom").value = 1;
+        document.getElementById("photoX").value = 0;
+        document.getElementById("photoY").value = 0;
+        document.getElementById("mDate").value = todayISO();
+        renderAvatarPreview();
+        applyTexts();
+        renderAll();
+      });
+    }
+
+    function startEditMember(id) {
+      if (!requirePasscode()) return;
+      const m = data.members.find(x => x.id === id);
+      if (!m) return;
+      editingMemberId = id;
+      document.getElementById("mName").value = m.name !== "-" ? m.name : "";
+      document.getElementById("mPhone").value = m.phone !== "-" ? m.phone : "";
+      document.getElementById("mDate").value = m.date || todayISO();
+      draftPhoto = m.photo || "";
+      draftIdProof = m.idProof || "";
+      renderAvatarPreview();
+      applyTexts();
+      openTab("members");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function removeMember(id) {
+      if (!requirePasscode()) return;
+      data.members = data.members.filter(x => x.id !== id);
+      saveDB();
+      renderAll();
+    }
+
+    function getStatusInfo(target, paid) {
+      const t = TEXT[lang];
+      const fix = Number(target) || 0;
+      const got = Number(paid) || 0;
+      const due = Math.max(0, fix - got);
+      if (fix > 0 && due === 0) return { code: "PAID", label: t.statusPaid, cls: "tag-paid", due: 0 };
+      if (got > 0 && due > 0) return { code: "PARTIAL", label: t.statusPartial, cls: "tag-partial", due };
+      if (due > 0) return { code: "PENDING", label: t.statusPending, cls: "tag-pending", due };
+      return { code: "PAID", label: t.statusPaid, cls: "tag-paid", due: 0 };
+    }
+
+    function saveChandaEntry(e) {
+      e.preventDefault();
+      if (!requirePasscode()) return;
+      const name = document.getElementById("cName").value.trim();
+      const targetRaw = document.getElementById("cTarget").value;
+      const paidRaw = document.getElementById("cPaid").value;
+      const note = document.getElementById("cNote").value.trim();
+
+      if (!name && targetRaw === "" && paidRaw === "" && !note) {
+        alert(TEXT[lang].needInfo);
+        document.getElementById("cName").focus();
+        return;
       }
 
-      saveState();
-      e.target.reset();
-      document.getElementById("mDate").value = todayStr();
+      const target = targetRaw === "" ? 0 : (Number(targetRaw) || 0);
+      const paid = paidRaw === "" ? 0 : (Number(paidRaw) || 0);
+      const mode = document.getElementById("cMode").value;
+      const date = document.getElementById("cDate").value || todayISO();
+      const dueDate = document.getElementById("cDueDate").value || "-";
+
+      if (editingChandaId) {
+        const idx = data.chanda.findIndex(c => c.id === editingChandaId);
+        if (idx >= 0) data.chanda[idx] = { id: editingChandaId, name: name || "-", target, paid, mode, date, dueDate, note };
+        editingChandaId = null;
+      } else {
+        data.chanda.unshift({ id: Date.now(), name: name || "-", target, paid, mode, date, dueDate, note });
+      }
+
+      saveDB();
+      document.getElementById("chandaForm").reset();
+      document.getElementById("cDate").value = todayISO();
+      applyTexts();
       renderAll();
     }
 
-    function editMemberRow(id) {
-      const m = state.members.find(x => x.id === id);
-      if (!m) return;
-      document.getElementById("mName").value = m.name;
-      document.getElementById("mPhone").value = m.phone || "";
-      document.getElementById("mTarget").value = m.target;
-      document.getElementById("mPaid").value = m.paid;
-      document.getElementById("mDate").value = m.date || todayStr();
-      document.getElementById("mDueDate").value = m.dueDate && m.dueDate !== "-" ? m.dueDate : "";
-      document.getElementById("mNote").value = m.note || "";
-      switchTab("members");
-      document.getElementById("mName").focus();
+    function startEditChanda(id) {
+      if (!requirePasscode()) return;
+      const c = data.chanda.find(x => x.id === id);
+      if (!c) return;
+      editingChandaId = id;
+      document.getElementById("cName").value = c.name !== "-" ? c.name : "";
+      document.getElementById("cTarget").value = c.target;
+      document.getElementById("cPaid").value = c.paid;
+      document.getElementById("cMode").value = c.mode;
+      document.getElementById("cDate").value = c.date || todayISO();
+      document.getElementById("cDueDate").value = c.dueDate !== "-" ? c.dueDate : "";
+      document.getElementById("cNote").value = c.note || "";
+      applyTexts();
+      openTab("chanda");
     }
 
-    function deleteMemberRow(id) {
-      if (!ensureEditAccess()) return;
-      state.members = state.members.filter(x => x.id !== id);
-      saveState();
+    function removeChanda(id) {
+      if (!requirePasscode()) return;
+      data.chanda = data.chanda.filter(x => x.id !== id);
+      saveDB();
       renderAll();
     }
 
-    function addDonation(e) {
+    function saveExpenseEntry(e) {
       e.preventDefault();
-      if (!ensureEditAccess()) return;
-      const name = document.getElementById("dName").value.trim();
-      const amount = Number(document.getElementById("dAmount").value) || 0;
-      const mode = document.getElementById("dMode").value;
-      const date = document.getElementById("dDate").value || todayStr();
-      const note = document.getElementById("dNote").value.trim();
-
-      state.donations.unshift({ id: Date.now(), name, amount, mode, date, note });
-      saveState();
-      e.target.reset();
-      document.getElementById("dDate").value = todayStr();
-      renderAll();
-    }
-
-    function deleteDonationRow(id) {
-      if (!ensureEditAccess()) return;
-      state.donations = state.donations.filter(x => x.id !== id);
-      saveState();
-      renderAll();
-    }
-
-    function addExpense(e) {
-      e.preventDefault();
-      if (!ensureEditAccess()) return;
+      if (!requirePasscode()) return;
       const title = document.getElementById("eTitle").value.trim();
-      const amount = Number(document.getElementById("eAmount").value) || 0;
-      const mode = document.getElementById("eMode").value;
-      const date = document.getElementById("eDate").value || todayStr();
+      const amountRaw = document.getElementById("eAmount").value;
       const note = document.getElementById("eNote").value.trim();
 
-      state.expenses.unshift({ id: Date.now(), title, amount, mode, date, note });
-      saveState();
-      e.target.reset();
-      document.getElementById("eDate").value = todayStr();
+      if (!title && amountRaw === "" && !note) {
+        alert(TEXT[lang].needItem);
+        document.getElementById("eTitle").focus();
+        return;
+      }
+
+      const amount = Number(amountRaw) || 0;
+      const mode = document.getElementById("eMode").value;
+      const date = document.getElementById("eDate").value || todayISO();
+
+      if (editingExpenseId) {
+        const idx = data.expenses.findIndex(x => x.id === editingExpenseId);
+        if (idx >= 0) data.expenses[idx] = { id: editingExpenseId, title: title || "-", amount, mode, date, note };
+        editingExpenseId = null;
+      } else {
+        data.expenses.unshift({ id: Date.now(), title: title || "-", amount, mode, date, note });
+      }
+
+      saveDB();
+      document.getElementById("expenseForm").reset();
+      document.getElementById("eDate").value = todayISO();
+      applyTexts();
       renderAll();
     }
 
-    function deleteExpenseRow(id) {
-      if (!ensureEditAccess()) return;
-      state.expenses = state.expenses.filter(x => x.id !== id);
-      saveState();
+    function startEditExpense(id) {
+      if (!requirePasscode()) return;
+      const ex = data.expenses.find(x => x.id === id);
+      if (!ex) return;
+      editingExpenseId = id;
+      document.getElementById("eTitle").value = ex.title !== "-" ? ex.title : "";
+      document.getElementById("eAmount").value = ex.amount;
+      document.getElementById("eMode").value = ex.mode;
+      document.getElementById("eDate").value = ex.date || todayISO();
+      document.getElementById("eNote").value = ex.note || "";
+      applyTexts();
+      openTab("expenses");
+    }
+
+    function removeExpense(id) {
+      if (!requirePasscode()) return;
+      data.expenses = data.expenses.filter(x => x.id !== id);
+      saveDB();
       renderAll();
+    }
+
+    function openConfigModal() {
+      document.getElementById("inCfgName").value = data.config.name;
+      document.getElementById("inCfgAddr").value = data.config.address;
+      document.getElementById("inCfgRoom").value = data.config.room;
+      document.getElementById("cfgModal").classList.add("open");
+    }
+
+    function closeConfigModal() {
+      document.getElementById("cfgModal").classList.remove("open");
+    }
+
+    function applyConfig() {
+      if (!requirePasscode()) return;
+      const name = document.getElementById("inCfgName").value.trim();
+      const address = document.getElementById("inCfgAddr").value.trim();
+      const room = document.getElementById("inCfgRoom").value.trim();
+      if (!name || !address) return;
+      data.config = { name, address, room: room || "SAMITI" };
+      saveDB();
+      closeConfigModal();
+      renderAll();
+    }
+
+    function showImage(src) {
+      document.getElementById("imgModalPreview").src = src;
+      document.getElementById("imgModal").classList.add("open");
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
     }
 
     function renderAll() {
-      document.getElementById("uiSamitiTitle").textContent = state.config.name;
-      document.getElementById("uiSamitiAddress").textContent = state.config.address;
-      document.getElementById("uiRoomCode").textContent = "Room Code: " + state.config.roomCode;
-      document.title = state.config.name + " — App";
+      const t = TEXT[lang];
+      document.getElementById("hdrTitle").textContent = data.config.name;
+      document.getElementById("hdrAddr").textContent = data.config.address;
+      document.getElementById("hdrRoom").textContent = data.config.room;
+      document.title = data.config.name;
 
-      const mSearch = (document.getElementById("searchMember").value || "").toLowerCase();
-      const fStatus = document.getElementById("filterStatus").value;
+      document.getElementById("memberNamesList").innerHTML = data.members
+        .filter(m => m.name && m.name !== "-")
+        .map(m => `<option value="${esc(m.name)}"></option>`)
+        .join("");
 
-      let totalTarget = 0;
-      let totalMemberPaid = 0;
-      let totalPending = 0;
-      let fullPaidCount = 0;
-      let pendingMemberCount = 0;
+      const mQuery = (document.getElementById("searchMemberBox").value || "").toLowerCase();
+      const mGrid = document.getElementById("memberCardsContainer");
+      mGrid.innerHTML = "";
 
-      const mBody = document.getElementById("memberTableBody");
-      mBody.innerHTML = "";
-
-      state.members.forEach(m => {
-        const st = getMemberStatus(m.target, m.paid);
-        totalTarget += Number(m.target) || 0;
-        totalMemberPaid += Number(m.paid) || 0;
-        totalPending += st.pending;
-        if (st.code === "PAID") fullPaidCount++;
-        if (st.pending > 0) pendingMemberCount++;
-
-        const matchText = `${m.name} ${m.phone || ""} ${m.note || ""} ${st.label}`.toLowerCase().includes(mSearch);
-        const matchStatus = fStatus === "ALL" || st.code === fStatus;
-
-        if (matchText && matchStatus) {
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td><strong>${escapeHtml(m.name)}</strong></td>
-            <td>${escapeHtml(m.phone || "")} ${m.note ? "<br><small style='color:#5c6573'>" + escapeHtml(m.note) + "</small>" : ""}</td>
-            <td>₹${Number(m.target).toLocaleString("en-IN")}</td>
-            <td style="color:var(--success);font-weight:700;">₹${Number(m.paid).toLocaleString("en-IN")}</td>
-            <td style="color:var(--danger);font-weight:700;">₹${st.pending.toLocaleString("en-IN")}</td>
-            <td><span class="${st.cls}">${st.label}</span></td>
-            <td>📅 ${escapeHtml(m.date || "-")}<br><small style="color:#5c6573">Due: ${escapeHtml(m.dueDate || "-")}</small></td>
-            <td class="no-print">
-              <button class="btn-edit-sm" onclick="editMemberRow(${m.id})">Edit</button>
-              <button class="btn-danger-sm" onclick="deleteMemberRow(${m.id})">Del</button>
-            </td>
-          `;
-          mBody.appendChild(tr);
-        }
+      data.members.forEach(m => {
+        if (!`${m.name} ${m.phone}`.toLowerCase().includes(mQuery)) return;
+        const card = document.createElement("div");
+        card.className = "id-card";
+        const avatarSrc = m.photo || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><rect width='60' height='60' fill='%23f3ece4'/><circle cx='30' cy='22' r='10' fill='%23cbd5e1'/><path d='M13 52c3-9 31-9 34 0' fill='%23cbd5e1'/></svg>";
+        card.innerHTML = `
+          <div class="id-top">
+            <img class="id-photo" src="${avatarSrc}" alt="" onclick="showImage('${avatarSrc}')" />
+            <div class="id-meta">
+              <strong style="color:var(--text);font-size:0.96rem;">${esc(m.name)}</strong>
+              <span>${esc(m.phone)}</span>
+              <span>${t.mDate}: ${esc(m.date)}</span>
+            </div>
+          </div>
+          ${m.idProof ? `<img class="id-proof-thumb" src="${m.idProof}" alt="" onclick="showImage('${m.idProof}')" title="${t.viewIdProof}" />` : ""}
+          <div class="id-actions no-print">
+            <button class="btn-sm-edit" onclick="startEditMember(${m.id})">${t.editBtn}</button>
+            <button class="btn-sm-del" onclick="removeMember(${m.id})">${t.delBtn}</button>
+          </div>
+        `;
+        mGrid.appendChild(card);
       });
 
-      const dSearch = (document.getElementById("searchDonation").value || "").toLowerCase();
-      let totalDonations = 0;
-      const dBody = document.getElementById("donationTableBody");
-      dBody.innerHTML = "";
+      const cQuery = (document.getElementById("searchChandaBox").value || "").toLowerCase();
+      const cFilter = document.getElementById("filterChandaStatus").value || "ALL";
+      const cBody = document.getElementById("chandaTableBody");
+      cBody.innerHTML = "";
 
-      state.donations.forEach(d => {
-        totalDonations += Number(d.amount) || 0;
-        if (`${d.name} ${d.mode} ${d.note || ""} ${d.date}`.toLowerCase().includes(dSearch)) {
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td>${escapeHtml(d.date)}</td>
-            <td><strong>${escapeHtml(d.name)}</strong></td>
-            <td>${escapeHtml(d.mode)}</td>
-            <td>${escapeHtml(d.note || "-")}</td>
-            <td style="color:var(--success);font-weight:700;">₹${Number(d.amount).toLocaleString("en-IN")}</td>
-            <td class="no-print"><button class="btn-danger-sm" onclick="deleteDonationRow(${d.id})">Del</button></td>
-          `;
-          dBody.appendChild(tr);
-        }
+      let sumCollected = 0;
+
+      data.chanda.forEach(c => {
+        const st = getStatusInfo(c.target, c.paid);
+        sumCollected += Number(c.paid) || 0;
+
+        const okText = `${c.name} ${c.note || ""}`.toLowerCase().includes(cQuery);
+        const okFilter = cFilter === "ALL" || st.code === cFilter;
+        if (!okText || !okFilter) return;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${esc(c.name)}</strong>${c.note ? `<br><small style="color:var(--muted)">${esc(c.note)}</small>` : ""}</td>
+          <td><span class="inr-icon" style="width:18px;height:18px;font-size:0.75rem;margin-right:4px;">₹</span>${Number(c.target).toLocaleString("en-IN")}</td>
+          <td class="val-green" style="font-weight:800;"><span class="inr-icon" style="width:18px;height:18px;font-size:0.75rem;margin-right:4px;">₹</span>${Number(c.paid).toLocaleString("en-IN")}</td>
+          <td style="color:var(--red);font-weight:800;"><span class="inr-icon" style="width:18px;height:18px;font-size:0.75rem;margin-right:4px;">₹</span>${st.due.toLocaleString("en-IN")}</td>
+          <td><span class="tag ${st.cls}">${st.label}</span></td>
+          <td>${esc(c.date)}${c.dueDate && c.dueDate !== "-" ? `<br><small style="color:var(--muted)">${esc(c.dueDate)}</small>` : ""}</td>
+          <td class="no-print">
+            <button class="btn-sm-edit" onclick="startEditChanda(${c.id})">${t.editBtn}</button>
+            <button class="btn-sm-del" onclick="removeChanda(${c.id})">${t.delBtn}</button>
+          </td>
+        `;
+        cBody.appendChild(tr);
       });
 
-      const eSearch = (document.getElementById("searchExpense").value || "").toLowerCase();
-      let totalExpenses = 0;
+      const eQuery = (document.getElementById("searchExpBox").value || "").toLowerCase();
       const eBody = document.getElementById("expenseTableBody");
       eBody.innerHTML = "";
+      let sumExpense = 0;
 
-      state.expenses.forEach(ex => {
-        totalExpenses += Number(ex.amount) || 0;
-        if (`${ex.title} ${ex.mode} ${ex.note || ""} ${ex.date}`.toLowerCase().includes(eSearch)) {
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td>${escapeHtml(ex.date)}</td>
-            <td><strong>${escapeHtml(ex.title)}</strong></td>
-            <td>${escapeHtml(ex.mode)}</td>
-            <td>${escapeHtml(ex.note || "-")}</td>
-            <td style="color:var(--warn);font-weight:700;">₹${Number(ex.amount).toLocaleString("en-IN")}</td>
-            <td class="no-print"><button class="btn-danger-sm" onclick="deleteExpenseRow(${ex.id})">Del</button></td>
-          `;
-          eBody.appendChild(tr);
-        }
+      data.expenses.forEach(ex => {
+        sumExpense += Number(ex.amount) || 0;
+        if (!`${ex.title} ${ex.note || ""} ${ex.date}`.toLowerCase().includes(eQuery)) return;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${esc(ex.date)}</td>
+          <td><strong>${esc(ex.title)}</strong></td>
+          <td>${esc(ex.mode)}</td>
+          <td>${esc(ex.note || "-")}</td>
+          <td class="val-amber" style="font-weight:800;"><span class="inr-icon" style="width:18px;height:18px;font-size:0.75rem;margin-right:4px;">₹</span>${Number(ex.amount).toLocaleString("en-IN")}</td>
+          <td class="no-print">
+            <button class="btn-sm-edit" onclick="startEditExpense(${ex.id})">${t.editBtn}</button>
+            <button class="btn-sm-del" onclick="removeExpense(${ex.id})">${t.delBtn}</button>
+          </td>
+        `;
+        eBody.appendChild(tr);
       });
 
-      const combinedChanda = totalDonations > 0 ? totalDonations : totalMemberPaid;
-      const balance = combinedChanda - totalExpenses;
+      const availableBalance = sumCollected - sumExpense;
 
-      document.getElementById("statMembers").textContent = state.members.length;
-      document.getElementById("statMemberBreakdown").textContent = `Full Paid: ${fullPaidCount} | Pending: ${pendingMemberCount}`;
-      document.getElementById("statChanda").textContent = "₹" + combinedChanda.toLocaleString("en-IN");
-      document.getElementById("statTargetInfo").textContent = "तय चंदा: ₹" + totalTarget.toLocaleString("en-IN");
-      document.getElementById("statPending").textContent = "₹" + totalPending.toLocaleString("en-IN");
-      document.getElementById("statPendingCount").textContent = "बकाया सदस्य: " + pendingMemberCount;
-      document.getElementById("statExpense").textContent = "₹" + totalExpenses.toLocaleString("en-IN");
-      document.getElementById("statExpenseCount").textContent = "खर्च एंट्री: " + state.expenses.length;
-      document.getElementById("statBalance").textContent = "₹" + balance.toLocaleString("en-IN");
+      document.getElementById("box1Val").textContent = data.members.length;
+      document.getElementById("box2Val").textContent = sumCollected.toLocaleString("en-IN");
+      document.getElementById("box3TotalInput").value = data.manualCombinedTotal || "";
+      document.getElementById("box4Val").textContent = availableBalance.toLocaleString("en-IN");
+      document.getElementById("box5Val").textContent = sumExpense.toLocaleString("en-IN");
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+    function downloadBackupFile() {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `ganesh-puja-samiti-${todayISO()}.json`;
+      a.click();
+    }
+
+    function restoreBackupFile(e) {
+      if (!requirePasscode()) return;
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && typeof parsed === "object") {
+            data = {
+              config: { ...data.config, ...(parsed.config || {}) },
+              manualCombinedTotal: Number(parsed.manualCombinedTotal) || 0,
+              members: Array.isArray(parsed.members) ? parsed.members : [],
+              chanda: Array.isArray(parsed.chanda) ? parsed.chanda : [],
+              expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
+            };
+            saveDB();
+            renderAll();
+          }
+        } catch (err) {}
+      };
+      reader.readAsText(file);
     }
 
     function shareWhatsApp() {
-      const text = [
-        `*${state.config.name}*`,
-        `${state.config.address}`,
-        `Members: ${state.members.length}`,
-        `Collected: ${document.getElementById("statChanda").textContent}`,
-        `Pending: ${document.getElementById("statPending").textContent}`,
-        `Expenses: ${document.getElementById("statExpense").textContent}`,
-        `Balance: ${document.getElementById("statBalance").textContent}`
+      const msg = [
+        `*${data.config.name}*`,
+        data.config.address,
+        `${TEXT[lang].box1}: ${document.getElementById("box1Val").textContent}`,
+        `${TEXT[lang].box2}: ₹${document.getElementById("box2Val").textContent}`,
+        `${TEXT[lang].box3}: ₹${(Number(data.manualCombinedTotal) || 0).toLocaleString("en-IN")}`,
+        `${TEXT[lang].box4}: ₹${document.getElementById("box4Val").textContent}`,
+        `${TEXT[lang].box5}: ₹${document.getElementById("box5Val").textContent}`
       ].join("\n");
-      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
     }
 
     function exportCSV() {
       const rows = [
-        ["Type", "Name/Title", "Target/Mode", "Paid/Amount", "Pending", "Date", "DueDate/Note"],
-        ...state.members.map(m => {
-          const st = getMemberStatus(m.target, m.paid);
-          return ["Member", m.name, m.target, m.paid, st.pending, m.date, m.dueDate];
+        ["Section", "Name/Item", "Number/Mode", "Fixed/Amount", "Paid", "Pending", "Date", "Note"],
+        ...data.members.map(m => ["Member", m.name, m.phone, "", "", "", m.date, ""]),
+        ...data.chanda.map(c => {
+          const st = getStatusInfo(c.target, c.paid);
+          return ["Chanda", c.name, c.mode, c.target, c.paid, st.due, c.date, c.note || ""];
         }),
-        ...state.donations.map(d => ["Donation", d.name, d.mode, d.amount, 0, d.date, d.note || ""]),
-        ...state.expenses.map(ex => ["Expense", ex.title, ex.mode, ex.amount, 0, ex.date, ex.note || ""])
+        ...data.expenses.map(ex => ["Expense", ex.title, ex.mode, ex.amount, "", "", ex.date, ex.note || ""])
       ];
       const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "ganesh-puja-samiti-hisab.csv";
+      a.href = URL.createObjectURL(blob);
+      a.download = "ganesh-puja-samiti.csv";
       a.click();
-      URL.revokeObjectURL(url);
     }
 
-    loadState();
-    updateModeUI();
-    renderAll();
+    document.getElementById("mDate").value = todayISO();
+    document.getElementById("cDate").value = todayISO();
+    document.getElementById("eDate").value = todayISO();
+
+    initStorage(() => {
+      applyTexts();
+      renderAll();
+    });
   </script>
 </body>
 </html>
