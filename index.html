@@ -27,11 +27,18 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
       background: var(--bg);
       color: var(--text);
       padding-bottom: 56px;
+      font-size: 15px;
+      line-height: 1.45;
     }
 
     .topbar {
@@ -40,7 +47,7 @@
         radial-gradient(circle at 12% 85%, rgba(255, 183, 77, 0.2) 0%, transparent 32%),
         linear-gradient(135deg, #8f2404 0%, #d9480f 55%, #ea580c 100%);
       color: #fff;
-      padding: 18px 20px;
+      padding: 16px 18px;
       box-shadow: 0 8px 24px rgba(143, 36, 4, 0.22);
       position: sticky;
       top: 0;
@@ -67,7 +74,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       position: relative;
       z-index: 1;
     }
@@ -75,29 +82,39 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 280px;
     }
 
     .ganesh-emblem {
       width: 56px;
       height: 56px;
       border-radius: 16px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.08));
-      border: 1.5px solid rgba(255, 224, 130, 0.7);
+      background: #161518;
+      border: 1.5px solid rgba(255, 224, 130, 0.85);
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.22);
+    }
+
+    .brand-text {
+      min-width: 0;
     }
 
     .samiti-name {
-      font-size: 1.36rem;
+      font-size: clamp(1.12rem, 2.2vw, 1.38rem);
       font-weight: 800;
+      word-break: break-word;
     }
 
     .samiti-addr {
-      font-size: 0.85rem;
+      font-size: clamp(0.78rem, 1.5vw, 0.86rem);
       color: #ffedd5;
       margin-top: 2px;
+      word-break: break-word;
     }
 
     .room-tag {
@@ -105,8 +122,8 @@
       margin-top: 5px;
       padding: 2px 10px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.24);
-      font-size: 0.75rem;
+      background: rgba(0, 0, 0, 0.28);
+      font-size: 0.74rem;
       font-weight: 700;
     }
 
@@ -122,14 +139,15 @@
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.85rem;
+      padding: 9px 13px;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       transition: transform 0.1s ease;
+      white-space: nowrap;
     }
     .btn:active { transform: scale(0.97); }
     .btn-white { background: #fff; color: var(--primary-deep); }
@@ -139,26 +157,26 @@
     .btn-dark { background: #1f2937; color: #fff; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-green { background: var(--green); color: #fff; }
-    .btn-sm-edit { background: #e0e7ff; color: #1e40af; padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
-    .btn-sm-del { background: var(--red-bg); color: var(--red); padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
+    .btn-sm-edit { background: #e0e7ff; color: #1e40af; padding: 7px 11px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-sm-del { background: var(--red-bg); color: var(--red); padding: 7px 11px; font-size: 0.8rem; border-radius: 8px; }
 
     .wrap {
       max-width: 1180px;
-      margin: 18px auto 0;
-      padding: 0 16px;
+      margin: 16px auto 0;
+      padding: 0 14px;
     }
 
     .guard-bar {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px 16px;
+      padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .guard-left {
@@ -182,25 +200,71 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      flex: 1 1 200px;
+      justify-content: flex-end;
     }
 
     .pass-controls input {
-      width: 120px;
+      width: 130px;
+      min-width: 100px;
+      flex: 0 1 150px;
       padding: 8px 11px;
       border: 1.5px solid var(--border);
       border-radius: 9px;
+      font-size: 0.9rem;
+    }
+
+    /* Top Quick Member Search Spotlight */
+    .quick-search-bar {
+      background: #fff9f2;
+      border: 1.5px solid #fed7aa;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .quick-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quick-search-label {
       font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary-deep);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quick-search-input {
+      flex: 1 1 220px;
+      width: 100%;
+      padding: 10px 13px;
+      border: 1.5px solid #fdba74;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .spotlight-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
     }
 
     .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      bottom: 20px;
+      right: 20px;
       background: #14532d;
       color: #fff;
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-radius: 12px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       box-shadow: 0 10px 25px rgba(0,0,0,0.2);
       z-index: 200;
@@ -213,31 +277,42 @@
 
     .five-boxes {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 1024px) {
+      .five-boxes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .five-boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .five-boxes .box-card:last-child { grid-column: span 2; }
     }
 
     .box-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 15px 16px;
+      padding: 14px 15px;
+      min-width: 0;
     }
 
     .box-card .lbl {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
       font-weight: 700;
     }
 
     .box-card .val {
-      font-size: 1.5rem;
+      font-size: clamp(1.2rem, 2.2vw, 1.5rem);
       font-weight: 800;
       margin-top: 6px;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
+      overflow-wrap: anywhere;
     }
 
     .inr-icon {
@@ -248,17 +323,18 @@
       border-radius: 7px;
       background: var(--green-bg);
       color: var(--green);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       flex-shrink: 0;
     }
 
     .box-card input.inline-total-input {
       width: 100%;
+      min-width: 0;
       border: 1.5px solid var(--border);
       border-radius: 9px;
-      padding: 4px 8px;
-      font-size: 1.15rem;
+      padding: 5px 8px;
+      font-size: 1.08rem;
       font-weight: 800;
       color: var(--blue);
       background: #f8fafc;
@@ -269,21 +345,26 @@
     .val-amber { color: var(--amber); }
 
     .nav-tabs {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .nav-tabs { grid-template-columns: 1fr; gap: 8px; }
     }
 
     .nav-tab {
       background: var(--card);
       color: var(--text);
       border: 1.5px solid var(--border);
-      padding: 11px 18px;
+      padding: 11px 14px;
       border-radius: 12px;
       font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
+      text-align: center;
     }
 
     .nav-tab.active {
@@ -297,9 +378,13 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 20px;
+      padding: 18px;
     }
     .section-box.active { display: block; }
+
+    @media (max-width: 600px) {
+      .section-box { padding: 14px; border-radius: 14px; }
+    }
 
     .section-head {
       display: flex;
@@ -311,7 +396,7 @@
     }
 
     .section-head h2 {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 800;
       color: var(--primary-deep);
     }
@@ -322,18 +407,18 @@
       color: #9a3412;
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
     }
 
     .member-builder {
       display: grid;
-      grid-template-columns: 245px 1fr;
+      grid-template-columns: 240px minmax(0, 1fr);
       gap: 18px;
       margin-bottom: 18px;
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 820px) {
       .member-builder { grid-template-columns: 1fr; }
     }
 
@@ -346,23 +431,26 @@
     }
 
     .avatar-frame {
-      width: 116px;
-      height: 116px;
+      width: 120px;
+      height: 120px;
       margin: 0 auto 8px;
       border-radius: 20px;
       border: 2px solid var(--primary);
       background: #fff;
       overflow: hidden;
+      position: relative;
       cursor: pointer;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .avatar-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform-origin: center center;
+      position: absolute;
+      max-width: none;
+      max-height: none;
+      user-select: none;
+      pointer-events: none;
     }
 
     .avatar-hint {
@@ -385,9 +473,17 @@
 
     .fields-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 13px;
       align-content: start;
+    }
+
+    @media (max-width: 520px) {
+      .fields-grid { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      min-width: 0;
     }
 
     .field label {
@@ -400,6 +496,7 @@
 
     .field input, .field select {
       width: 100%;
+      min-width: 0;
       padding: 10px 12px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
@@ -425,14 +522,20 @@
       padding: 9px 12px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      font-size: 0.88rem;
-      min-width: 210px;
+      font-size: 0.9rem;
+      min-width: 200px;
+      flex: 1 1 200px;
+      background: #fff;
     }
 
     .id-cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
       gap: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .id-cards-grid { grid-template-columns: 1fr; }
     }
 
     .id-card {
@@ -443,22 +546,25 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      min-width: 0;
     }
 
     .id-top {
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
     .id-photo {
-      width: 60px;
-      height: 60px;
-      border-radius: 14px;
+      width: 66px;
+      height: 66px;
+      border-radius: 15px;
       object-fit: cover;
       border: 1.5px solid var(--primary);
       background: #f3ece4;
       flex-shrink: 0;
+      cursor: pointer;
     }
 
     .id-meta {
@@ -466,15 +572,21 @@
       color: var(--muted);
       display: grid;
       gap: 3px;
+      min-width: 0;
+      word-break: break-word;
     }
 
-    .id-proof-thumb {
-      width: 100%;
-      height: 78px;
-      object-fit: cover;
+    .member-money-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      cursor: pointer;
+      padding: 7px 10px;
+      font-size: 0.82rem;
     }
 
     .id-actions {
@@ -484,7 +596,9 @@
     }
 
     .table-wrap {
+      width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border);
       border-radius: 12px;
     }
@@ -492,7 +606,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 720px;
+      min-width: 680px;
       font-size: 0.88rem;
     }
 
@@ -500,12 +614,23 @@
       padding: 11px 12px;
       border-bottom: 1px solid #f1e7dc;
       text-align: left;
+      vertical-align: middle;
     }
 
     th {
       background: #fff5eb;
       color: #7c2d12;
       font-weight: 800;
+    }
+
+    .bill-thumb {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
     }
 
     .tag {
@@ -523,7 +648,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.65);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -534,8 +659,10 @@
     .modal-box {
       background: #fff;
       border-radius: 18px;
-      max-width: 500px;
+      max-width: 520px;
       width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
       padding: 20px;
     }
 
@@ -547,7 +674,7 @@
     }
 
     @media print {
-      .topbar, .guard-bar, .nav-tabs, .no-print { display: none !important; }
+      .topbar, .guard-bar, .quick-search-bar, .nav-tabs, .no-print { display: none !important; }
       .section-box { display: block !important; border: none; }
     }
   </style>
@@ -560,14 +687,43 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="ganesh-emblem" aria-hidden="true">
-          <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
-            <circle cx="24" cy="24" r="21" stroke="#FDE68A" stroke-width="2"/>
-            <path d="M24 10C19.5 10 16 13.4 16 17.8C16 21 18.2 23.4 21 24.4C17.2 25.4 14.5 28.4 14.5 32.2C14.5 34.8 16.5 36.5 19.2 36.5H28.8C31.5 36.5 33.5 34.8 33.5 32.2C33.5 28.4 30.8 25.4 27 24.4C29.8 23.4 32 21 32 17.8C32 13.4 28.5 10 24 10Z" fill="#FDE68A"/>
-            <path d="M24 22C24 26.5 27.5 27.5 27.5 30.5C27.5 32.2 26 33.2 24.5 33.2" stroke="#9C2B06" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="24" cy="7" r="2.2" fill="#FFF"/>
+          <svg width="52" height="52" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="54" fill="#17161a" stroke="#9ca3af" stroke-width="1.5"/>
+            <g stroke="#cbd5e1" stroke-width="1.6" fill="none" opacity="0.85">
+              <path d="M60 6 L66 17 L60 22 L54 17 Z"/>
+              <path d="M60 114 L66 103 L60 98 L54 103 Z"/>
+              <path d="M6 60 L17 54 L22 60 L17 66 Z"/>
+              <path d="M114 60 L103 54 L98 60 L103 66 Z"/>
+              <path d="M22 22 L33 25 L29 33 L20 29 Z"/>
+              <path d="M98 22 L91 33 L87 25 L95 20 Z"/>
+              <path d="M22 98 L25 87 L33 91 L29 100 Z"/>
+              <path d="M98 98 L87 95 L91 87 L100 91 Z"/>
+            </g>
+            <circle cx="60" cy="60" r="39" stroke="#e5e7eb" stroke-width="1.4" stroke-dasharray="2.5 2.5"/>
+            <circle cx="60" cy="60" r="35" stroke="#9ca3af" stroke-width="1.2"/>
+            <!-- Crown / Mukut in gold -->
+            <path d="M51 35 C53 27 67 27 69 35 C65 33 55 33 51 35 Z" fill="#e5b54b"/>
+            <path d="M47 41 C49 34 71 34 73 41 C67 39 53 39 47 41 Z" fill="#e5b54b"/>
+            <path d="M44 47 C47 39 73 39 76 47 C70 44 50 44 44 47 Z" fill="#e5b54b"/>
+            <!-- Tilak -->
+            <path d="M60 47 C57 52 57 57 60 60 C63 57 63 52 60 47 Z" fill="#e5b54b"/>
+            <circle cx="60" cy="54" r="2.2" fill="#17161a"/>
+            <!-- Ears -->
+            <path d="M45 48 C34 42 22 45 19 52 C26 53 34 57 40 65 C34 65 28 63 25 60 C29 69 38 74 47 73" stroke="#e5b54b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M75 48 C86 42 98 45 101 52 C94 53 86 57 80 65 C86 65 92 63 95 60 C91 69 82 74 73 73" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- Eyes & Brows -->
+            <path d="M47 55 Q52 52 56 56" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M73 55 Q68 52 64 56" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="52" cy="59" rx="3.2" ry="1.8" fill="#ffffff"/>
+            <ellipse cx="68" cy="59" rx="3.2" ry="1.8" fill="#ffffff"/>
+            <!-- Trunk & Tusks -->
+            <path d="M56 58 C54 68 53 79 58 86 C62 91 70 91 73 85 C75 80 71 76 67 77 C64 78 64 82 67 83" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+            <path d="M57 65 L62 66 M56 70 L62 71 M56 75 L62 76" stroke="#e5b54b" stroke-width="2" stroke-linecap="round"/>
+            <path d="M52 70 L45 77 L53 75 Z" fill="#ffffff"/>
+            <path d="M68 70 L75 77 L67 75 Z" fill="#ffffff"/>
           </svg>
         </div>
-        <div>
+        <div class="brand-text">
           <div class="samiti-name" id="hdrTitle">Ganesh Puja Samiti</div>
           <div class="samiti-addr" id="hdrAddr">Kathra (Golra Tol), Ward No. 08, Manigachhi, Darbhanga, Bihar - 847423</div>
           <span class="room-tag" id="hdrRoom">KATHRA-GANESH-PUJA</span>
@@ -600,6 +756,7 @@
   </header>
 
   <main class="wrap">
+    <!-- Guard Bar -->
     <div class="guard-bar no-print">
       <div class="guard-left">
         <span class="state-badge state-view" id="modeBadge"></span>
@@ -614,6 +771,22 @@
       </div>
     </div>
 
+    <!-- Top Quick Member Search Spotlight -->
+    <div class="quick-search-bar no-print">
+      <div class="quick-search-row">
+        <span class="quick-search-label">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <span id="quickSearchTitle"></span>
+        </span>
+        <input type="text" class="quick-search-input" id="topQuickSearchInput" oninput="renderQuickSpotlight()" />
+      </div>
+      <div class="spotlight-results" id="topSpotlightResults"></div>
+    </div>
+
+    <!-- 5 Boxes -->
     <section class="five-boxes">
       <div class="box-card">
         <div class="lbl" id="box1Lbl"></div>
@@ -650,6 +823,7 @@
       <button class="nav-tab" data-tab="expenses" onclick="openTab('expenses')" id="tabBtnExpenses"></button>
     </nav>
 
+    <!-- TAB 1: MEMBERS WITH AMOUNT, PAID & PENDING -->
     <section class="section-box active" id="sec-members">
       <div class="section-head">
         <h2 id="headMemberSec"></h2>
@@ -669,10 +843,10 @@
                 <input type="range" id="photoZoom" min="1" max="2.4" step="0.05" value="1" oninput="updatePreviewTransform()" />
               </label>
               <label><span id="lblPosX"></span>
-                <input type="range" id="photoX" min="-40" max="40" step="1" value="0" oninput="updatePreviewTransform()" />
+                <input type="range" id="photoX" min="-50" max="50" step="1" value="0" oninput="updatePreviewTransform()" />
               </label>
               <label><span id="lblPosY"></span>
-                <input type="range" id="photoY" min="-40" max="40" step="1" value="0" oninput="updatePreviewTransform()" />
+                <input type="range" id="photoY" min="-50" max="50" step="1" value="0" oninput="updatePreviewTransform()" />
               </label>
             </div>
           </div>
@@ -685,17 +859,31 @@
 
             <div class="field">
               <label for="mPhone" id="lblMPhone"></label>
-              <input type="tel" id="mPhone" enterkeyhint="next" onkeydown="handleEnterNext(event, 'mDate')" />
+              <input type="tel" id="mPhone" enterkeyhint="next" onkeydown="handleEnterNext(event, 'mAmount')" />
             </div>
 
             <div class="field">
               <label for="mDate" id="lblMDate"></label>
-              <input type="date" id="mDate" onkeydown="handleEnterSubmit(event, 'memberForm')" />
+              <input type="date" id="mDate" />
             </div>
 
             <div class="field">
-              <label for="mIdProof" id="lblMIdProof"></label>
-              <input type="file" id="mIdProof" accept="image/*" onchange="handleIdProofPhoto(event)" />
+              <label for="mAmount" id="lblMAmount"></label>
+              <input type="number" id="mAmount" min="0" enterkeyhint="next" onkeydown="handleEnterNext(event, 'mPendingAmt')" />
+            </div>
+
+            <div class="field">
+              <label for="mStatus" id="lblMStatus"></label>
+              <select id="mStatus" onchange="syncMemberPendingBox()">
+                <option value="PAID" id="optMPaid"></option>
+                <option value="PARTIAL" id="optMPartial"></option>
+                <option value="PENDING" id="optMPending"></option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="mPendingAmt" id="lblMPendingAmt"></label>
+              <input type="number" id="mPendingAmt" min="0" enterkeyhint="done" onkeydown="handleEnterSubmit(event, 'memberForm')" />
             </div>
 
             <div class="field" style="display:flex;align-items:end;">
@@ -714,6 +902,7 @@
       <div class="id-cards-grid" id="memberCardsContainer"></div>
     </section>
 
+    <!-- TAB 2: CHANDA & PENDING -->
     <section class="section-box" id="sec-chanda">
       <div class="section-head">
         <h2 id="headChandaSec"></h2>
@@ -793,6 +982,7 @@
       </div>
     </section>
 
+    <!-- TAB 3: ITEM EXPENSES WITH BILL PHOTO -->
     <section class="section-box" id="sec-expenses">
       <div class="section-head">
         <h2 id="headExpSec"></h2>
@@ -826,6 +1016,11 @@
           </div>
 
           <div class="field">
+            <label for="eBillFile" id="lblEBillPhoto"></label>
+            <input type="file" id="eBillFile" accept="image/*" capture="environment" onchange="handleBillPhoto(event)" />
+          </div>
+
+          <div class="field">
             <label for="eNote" id="lblENote"></label>
             <input type="text" id="eNote" enterkeyhint="done" onkeydown="handleEnterSubmit(event, 'expenseForm')" />
           </div>
@@ -849,6 +1044,7 @@
               <th id="thEDate"></th>
               <th id="thETitle"></th>
               <th id="thEMode"></th>
+              <th id="thEBill"></th>
               <th id="thENote"></th>
               <th id="thEAmount"></th>
               <th class="no-print" id="thEAct"></th>
@@ -885,16 +1081,15 @@
   </div>
 
   <div class="modal" id="imgModal" onclick="this.classList.remove('open')">
-    <div class="modal-box" style="max-width:440px;text-align:center;">
-      <img id="imgModalPreview" src="" alt="" style="max-width:100%;border-radius:12px;" />
+    <div class="modal-box" style="max-width:560px;text-align:center;">
+      <img id="imgModalPreview" src="" alt="" style="max-width:100%;max-height:80vh;object-fit:contain;border-radius:12px;" />
     </div>
   </div>
 
   <script>
     const DB_NAME = "GaneshPujaSamitiDB";
     const STORE_NAME = "appData";
-    const FALLBACK_KEY = "ganesh_puja_samiti_v6";
-    // Private operator passcode (kept out of visible UI labels/placeholders)
+    const FALLBACK_KEY = "ganesh_puja_samiti_v8";
     const PRIVATE_PASSCODE = "2026";
 
     let db = null;
@@ -904,7 +1099,8 @@
     let editingChandaId = null;
     let editingExpenseId = null;
     let draftPhoto = "";
-    let draftIdProof = "";
+    let draftPhotoObj = null;
+    let draftBillPhoto = "";
 
     const TEXT = {
       hi: {
@@ -921,6 +1117,8 @@
         askPass: "बदलाव करने के लिए पासकोड डालें:",
         backupBtn: "बैकअप सेव",
         restoreBtn: "डेटा वापस लाएँ",
+        quickSearchTitle: "सदस्य खोजें (नाम या नंबर डालें)",
+        quickSearchPh: "यहाँ नाम या नंबर लिखते ही ऊपर फोटो व पूरा विवरण दिखेगा",
         savedToast: "✓ सेव हो गया",
         needInfo: "कृपया नाम या नंबर लिखें",
         needItem: "कृपया सामान या राशि लिखें",
@@ -941,11 +1139,15 @@
         mName: "नाम",
         mPhone: "नंबर",
         mDate: "तारीख",
-        mIdProof: "आईडी प्रूफ",
+        mAmount: "जमा राशि",
+        mStatus: "स्थिति",
+        mPendingAmt: "पेंडिंग राशि",
+        optPaid: "पेड (Paid)",
+        optPartial: "आधा पेंडिंग",
+        optPending: "पेंडिंग",
         addMemberBtn: "सेव करें",
         updateMemberBtn: "अपडेट सेव करें",
         searchMemberPh: "नाम या नंबर खोजें",
-        viewIdProof: "आईडी प्रूफ",
         editBtn: "बदलें",
         delBtn: "हटाएं",
         headChanda: "चंदा व पेंडिंग",
@@ -963,7 +1165,7 @@
         filterPaid: "पूरा जमा",
         filterPartial: "आधा पेंडिंग",
         filterPending: "पेंडिंग",
-        statusPaid: "पूरा जमा",
+        statusPaid: "पेड",
         statusPartial: "आधा पेंडिंग",
         statusPending: "पेंडिंग",
         thName: "नाम",
@@ -978,10 +1180,12 @@
         eAmount: "राशि",
         eMode: "माध्यम",
         eDate: "तारीख",
+        eBillPhoto: "बिल फोटो",
         eNote: "नोट",
         addExpBtn: "खर्च सेव करें",
         updateExpBtn: "खर्च अपडेट करें",
         searchExpPh: "सामान या तारीख खोजें",
+        thBill: "बिल",
         cfgTitle: "समिति विवरण बदलें",
         cfgName: "समिति का नाम",
         cfgAddr: "पूरा पता",
@@ -1003,6 +1207,8 @@
         askPass: "Enter passcode to save changes:",
         backupBtn: "Save Backup",
         restoreBtn: "Restore Data",
+        quickSearchTitle: "Member Search (Type Name or Number)",
+        quickSearchPh: "Type name or number to see photo & details right here",
         savedToast: "✓ Saved",
         needInfo: "Enter name or number",
         needItem: "Enter item or amount",
@@ -1023,11 +1229,15 @@
         mName: "Name",
         mPhone: "Number",
         mDate: "Date",
-        mIdProof: "ID Proof",
+        mAmount: "Paid Amount",
+        mStatus: "Status",
+        mPendingAmt: "Pending Amount",
+        optPaid: "Paid",
+        optPartial: "Partial Pending",
+        optPending: "Pending",
         addMemberBtn: "Save",
         updateMemberBtn: "Save Update",
         searchMemberPh: "Search name or number",
-        viewIdProof: "ID Proof",
         editBtn: "Edit",
         delBtn: "Delete",
         headChanda: "Chanda & Pending",
@@ -1042,10 +1252,10 @@
         updateChandaBtn: "Save Update",
         searchChandaPh: "Search name",
         filterAll: "All",
-        filterPaid: "Full Paid",
+        filterPaid: "Paid",
         filterPartial: "Partial Pending",
         filterPending: "Pending",
-        statusPaid: "Full Paid",
+        statusPaid: "Paid",
         statusPartial: "Partial Pending",
         statusPending: "Pending",
         thName: "Name",
@@ -1060,10 +1270,12 @@
         eAmount: "Amount",
         eMode: "Mode",
         eDate: "Date",
+        eBillPhoto: "Bill Photo",
         eNote: "Note",
         addExpBtn: "Save Expense",
         updateExpBtn: "Update Expense",
         searchExpPh: "Search item or date",
+        thBill: "Bill",
         cfgTitle: "Edit Samiti Details",
         cfgName: "Samiti Name",
         cfgAddr: "Full Address",
@@ -1162,7 +1374,7 @@
 
     function loadFallback() {
       try {
-        const raw = localStorage.getItem(FALLBACK_KEY) || localStorage.getItem("ganesh_puja_samiti_v5");
+        const raw = localStorage.getItem(FALLBACK_KEY) || localStorage.getItem("ganesh_puja_samiti_v7");
         if (raw) {
           const parsed = JSON.parse(raw);
           data = {
@@ -1235,6 +1447,9 @@
       document.getElementById("btnBackup").textContent = t.backupBtn;
       document.getElementById("btnRestore").textContent = t.restoreBtn;
 
+      document.getElementById("quickSearchTitle").textContent = t.quickSearchTitle;
+      document.getElementById("topQuickSearchInput").placeholder = t.quickSearchPh;
+
       document.getElementById("box1Lbl").textContent = t.box1;
       document.getElementById("box2Lbl").textContent = t.box2;
       document.getElementById("box3Lbl").textContent = t.box3;
@@ -1259,7 +1474,12 @@
       document.getElementById("lblMName").textContent = t.mName;
       document.getElementById("lblMPhone").textContent = t.mPhone;
       document.getElementById("lblMDate").textContent = t.mDate;
-      document.getElementById("lblMIdProof").textContent = t.mIdProof;
+      document.getElementById("lblMAmount").textContent = t.mAmount;
+      document.getElementById("lblMStatus").textContent = t.mStatus;
+      document.getElementById("lblMPendingAmt").textContent = t.mPendingAmt;
+      document.getElementById("optMPaid").textContent = t.optPaid;
+      document.getElementById("optMPartial").textContent = t.optPartial;
+      document.getElementById("optMPending").textContent = t.optPending;
       document.getElementById("btnAddMemberTxt").textContent = editingMemberId ? t.updateMemberBtn : t.addMemberBtn;
       document.getElementById("searchMemberBox").placeholder = t.searchMemberPh;
 
@@ -1297,6 +1517,7 @@
       document.getElementById("lblEAmount").textContent = t.eAmount;
       document.getElementById("lblEMode").textContent = t.eMode;
       document.getElementById("lblEDate").textContent = t.eDate;
+      document.getElementById("lblEBillPhoto").textContent = t.eBillPhoto;
       document.getElementById("lblENote").textContent = t.eNote;
       document.getElementById("btnAddExpTxt").textContent = editingExpenseId ? t.updateExpBtn : t.addExpBtn;
       document.getElementById("searchExpBox").placeholder = t.searchExpPh;
@@ -1304,6 +1525,7 @@
       document.getElementById("thEDate").textContent = t.thDate;
       document.getElementById("thETitle").textContent = t.eTitle;
       document.getElementById("thEMode").textContent = t.eMode;
+      document.getElementById("thEBill").textContent = t.thBill;
       document.getElementById("thENote").textContent = t.eNote;
       document.getElementById("thEAmount").textContent = t.eAmount;
       document.getElementById("thEAct").textContent = t.thAct;
@@ -1322,33 +1544,30 @@
       document.getElementById("sec-" + tab).classList.add("active");
     }
 
-    function compressFile(file, maxSide, cb) {
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          cb(canvas.toDataURL("image/jpeg", 0.78));
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+    function syncMemberPendingBox() {
+      const st = document.getElementById("mStatus").value;
+      if (st === "PAID") {
+        document.getElementById("mPendingAmt").value = 0;
+      }
     }
 
     function handleMemberPhoto(e) {
       const file = e.target.files[0];
       if (!file) return;
-      compressFile(file, 340, url => { draftPhoto = url; renderAvatarPreview(); });
-    }
-
-    function handleIdProofPhoto(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      compressFile(file, 460, url => { draftIdProof = url; });
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          draftPhoto = ev.target.result;
+          draftPhotoObj = img;
+          document.getElementById("photoZoom").value = 1;
+          document.getElementById("photoX").value = 0;
+          document.getElementById("photoY").value = 0;
+          renderAvatarPreview();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
     function renderAvatarPreview() {
@@ -1361,34 +1580,82 @@
       updatePreviewTransform();
     }
 
+    function computeCropRect(imgW, imgH, frameSize, zoom, offX, offY) {
+      const baseScale = Math.max(frameSize / imgW, frameSize / imgH);
+      const drawW = imgW * baseScale * zoom;
+      const drawH = imgH * baseScale * zoom;
+      const left = (frameSize - drawW) / 2 + offX;
+      const top = (frameSize - drawH) / 2 + offY;
+      return { left, top, drawW, drawH };
+    }
+
     function updatePreviewTransform() {
-      const img = document.getElementById("previewImg");
-      if (!img) return;
-      const z = document.getElementById("photoZoom").value;
-      const x = document.getElementById("photoX").value;
-      const y = document.getElementById("photoY").value;
-      img.style.transform = `translate(${x}px, ${y}px) scale(${z})`;
+      const imgEl = document.getElementById("previewImg");
+      if (!imgEl || !draftPhotoObj) return;
+      const frame = 120;
+      const z = parseFloat(document.getElementById("photoZoom").value) || 1;
+      const x = parseFloat(document.getElementById("photoX").value) || 0;
+      const y = parseFloat(document.getElementById("photoY").value) || 0;
+      const rect = computeCropRect(draftPhotoObj.naturalWidth, draftPhotoObj.naturalHeight, frame, z, x, y);
+      imgEl.style.width = rect.drawW + "px";
+      imgEl.style.height = rect.drawH + "px";
+      imgEl.style.left = rect.left + "px";
+      imgEl.style.top = rect.top + "px";
     }
 
     function bakeAdjustedAvatar(cb) {
       if (!draftPhoto) return cb("");
-      const img = new Image();
-      img.onload = () => {
-        const size = 220;
+      const img = draftPhotoObj || new Image();
+      const finish = loadedImg => {
+        const frame = 120;
+        const outSize = 240;
+        const scaleFactor = outSize / frame;
         const canvas = document.createElement("canvas");
-        canvas.width = size;
-        canvas.height = size;
+        canvas.width = outSize;
+        canvas.height = outSize;
         const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#f3ece4";
+        ctx.fillRect(0, 0, outSize, outSize);
+
         const z = parseFloat(document.getElementById("photoZoom").value) || 1;
-        const x = (parseFloat(document.getElementById("photoX").value) || 0) * (size / 116);
-        const y = (parseFloat(document.getElementById("photoY").value) || 0) * (size / 116);
-        const ratio = Math.max(size / img.width, size / img.height) * z;
-        const w = img.width * ratio;
-        const h = img.height * ratio;
-        ctx.drawImage(img, (size - w) / 2 + x, (size - h) / 2 + y, w, h);
-        cb(canvas.toDataURL("image/jpeg", 0.8));
+        const x = parseFloat(document.getElementById("photoX").value) || 0;
+        const y = parseFloat(document.getElementById("photoY").value) || 0;
+        const rect = computeCropRect(loadedImg.naturalWidth, loadedImg.naturalHeight, frame, z, x, y);
+        ctx.drawImage(
+          loadedImg,
+          rect.left * scaleFactor,
+          rect.top * scaleFactor,
+          rect.drawW * scaleFactor,
+          rect.drawH * scaleFactor
+        );
+        cb(canvas.toDataURL("image/jpeg", 0.85));
       };
-      img.src = draftPhoto;
+      if (img.complete && img.naturalWidth > 0) {
+        finish(img);
+      } else {
+        img.onload = () => finish(img);
+        img.src = draftPhoto;
+      }
+    }
+
+    function handleBillPhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 900;
+          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          draftBillPhoto = canvas.toDataURL("image/jpeg", 0.82);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
     function saveMember(e) {
@@ -1396,12 +1663,19 @@
       if (!requirePasscode()) return;
       const name = document.getElementById("mName").value.trim();
       const phone = document.getElementById("mPhone").value.trim();
-      if (!name && !phone) {
+      const amtRaw = document.getElementById("mAmount").value;
+      const pendRaw = document.getElementById("mPendingAmt").value;
+
+      if (!name && !phone && amtRaw === "" && pendRaw === "") {
         alert(TEXT[lang].needInfo);
         document.getElementById("mName").focus();
         return;
       }
+
       const date = document.getElementById("mDate").value || todayISO();
+      const amount = Number(amtRaw) || 0;
+      const status = document.getElementById("mStatus").value || "PAID";
+      const pending = status === "PAID" ? 0 : (Number(pendRaw) || 0);
 
       bakeAdjustedAvatar(finalPhoto => {
         if (editingMemberId) {
@@ -1412,8 +1686,10 @@
               name: name || "-",
               phone: phone || "-",
               date,
-              photo: finalPhoto || data.members[idx].photo,
-              idProof: draftIdProof || data.members[idx].idProof
+              amount,
+              status,
+              pending,
+              photo: finalPhoto || data.members[idx].photo
             };
           }
           editingMemberId = null;
@@ -1423,15 +1699,17 @@
             name: name || "-",
             phone: phone || "-",
             date,
-            photo: finalPhoto,
-            idProof: draftIdProof
+            amount,
+            status,
+            pending,
+            photo: finalPhoto
           });
         }
 
         saveDB();
         document.getElementById("memberForm").reset();
         draftPhoto = "";
-        draftIdProof = "";
+        draftPhotoObj = null;
         document.getElementById("photoZoom").value = 1;
         document.getElementById("photoX").value = 0;
         document.getElementById("photoY").value = 0;
@@ -1450,9 +1728,18 @@
       document.getElementById("mName").value = m.name !== "-" ? m.name : "";
       document.getElementById("mPhone").value = m.phone !== "-" ? m.phone : "";
       document.getElementById("mDate").value = m.date || todayISO();
+      document.getElementById("mAmount").value = m.amount || "";
+      document.getElementById("mStatus").value = m.status || "PAID";
+      document.getElementById("mPendingAmt").value = m.pending || "";
       draftPhoto = m.photo || "";
-      draftIdProof = m.idProof || "";
-      renderAvatarPreview();
+      if (draftPhoto) {
+        const img = new Image();
+        img.onload = () => { draftPhotoObj = img; renderAvatarPreview(); };
+        img.src = draftPhoto;
+      } else {
+        draftPhotoObj = null;
+        renderAvatarPreview();
+      }
       applyTexts();
       openTab("members");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1463,6 +1750,51 @@
       data.members = data.members.filter(x => x.id !== id);
       saveDB();
       renderAll();
+    }
+
+    function buildMemberCardHTML(m) {
+      const t = TEXT[lang];
+      const avatarSrc = m.photo || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='66' height='66'><rect width='66' height='66' fill='%23f3ece4'/><circle cx='33' cy='25' r='11' fill='%23cbd5e1'/><path d='M14 56c3-10 35-10 38 0' fill='%23cbd5e1'/></svg>";
+      const st = m.status || "PAID";
+      const stLabel = st === "PAID" ? t.statusPaid : (st === "PARTIAL" ? t.statusPartial : t.statusPending);
+      const stClass = st === "PAID" ? "tag-paid" : (st === "PARTIAL" ? "tag-partial" : "tag-pending");
+      const paidVal = Number(m.amount) || 0;
+      const pendVal = Number(m.pending) || 0;
+
+      return `
+        <div class="id-top">
+          <img class="id-photo" src="${avatarSrc}" alt="" onclick="showImage('${avatarSrc}')" />
+          <div class="id-meta">
+            <strong style="color:var(--text);font-size:0.98rem;">${esc(m.name)}</strong>
+            <span>${esc(m.phone)}</span>
+            <span>${t.mDate}: ${esc(m.date)}</span>
+          </div>
+        </div>
+        <div class="member-money-strip">
+          <span>${t.mAmount}: <strong class="val-green">₹${paidVal.toLocaleString("en-IN")}</strong></span>
+          ${pendVal > 0 ? `<span>${t.mPendingAmt}: <strong style="color:var(--red);">₹${pendVal.toLocaleString("en-IN")}</strong></span>` : ""}
+          <span class="tag ${stClass}">${stLabel}</span>
+        </div>
+        <div class="id-actions no-print">
+          <button class="btn-sm-edit" onclick="startEditMember(${m.id})">${t.editBtn}</button>
+          <button class="btn-sm-del" onclick="removeMember(${m.id})">${t.delBtn}</button>
+        </div>
+      `;
+    }
+
+    function renderQuickSpotlight() {
+      const q = (document.getElementById("topQuickSearchInput").value || "").trim().toLowerCase();
+      const box = document.getElementById("topSpotlightResults");
+      box.innerHTML = "";
+      if (!q) return;
+
+      data.members.forEach(m => {
+        if (!`${m.name} ${m.phone}`.toLowerCase().includes(q)) return;
+        const card = document.createElement("div");
+        card.className = "id-card";
+        card.innerHTML = buildMemberCardHTML(m);
+        box.appendChild(card);
+      });
     }
 
     function getStatusInfo(target, paid) {
@@ -1541,7 +1873,7 @@
       const amountRaw = document.getElementById("eAmount").value;
       const note = document.getElementById("eNote").value.trim();
 
-      if (!title && amountRaw === "" && !note) {
+      if (!title && amountRaw === "" && !note && !draftBillPhoto) {
         alert(TEXT[lang].needItem);
         document.getElementById("eTitle").focus();
         return;
@@ -1553,14 +1885,33 @@
 
       if (editingExpenseId) {
         const idx = data.expenses.findIndex(x => x.id === editingExpenseId);
-        if (idx >= 0) data.expenses[idx] = { id: editingExpenseId, title: title || "-", amount, mode, date, note };
+        if (idx >= 0) {
+          data.expenses[idx] = {
+            ...data.expenses[idx],
+            title: title || "-",
+            amount,
+            mode,
+            date,
+            note,
+            billPhoto: draftBillPhoto || data.expenses[idx].billPhoto || ""
+          };
+        }
         editingExpenseId = null;
       } else {
-        data.expenses.unshift({ id: Date.now(), title: title || "-", amount, mode, date, note });
+        data.expenses.unshift({
+          id: Date.now(),
+          title: title || "-",
+          amount,
+          mode,
+          date,
+          note,
+          billPhoto: draftBillPhoto
+        });
       }
 
       saveDB();
       document.getElementById("expenseForm").reset();
+      draftBillPhoto = "";
       document.getElementById("eDate").value = todayISO();
       applyTexts();
       renderAll();
@@ -1576,6 +1927,7 @@
       document.getElementById("eMode").value = ex.mode;
       document.getElementById("eDate").value = ex.date || todayISO();
       document.getElementById("eNote").value = ex.note || "";
+      draftBillPhoto = ex.billPhoto || "";
       applyTexts();
       openTab("expenses");
     }
@@ -1635,39 +1987,29 @@
       const mGrid = document.getElementById("memberCardsContainer");
       mGrid.innerHTML = "";
 
+      let sumMemberPaid = 0;
+
       data.members.forEach(m => {
+        sumMemberPaid += Number(m.amount) || 0;
         if (!`${m.name} ${m.phone}`.toLowerCase().includes(mQuery)) return;
         const card = document.createElement("div");
         card.className = "id-card";
-        const avatarSrc = m.photo || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><rect width='60' height='60' fill='%23f3ece4'/><circle cx='30' cy='22' r='10' fill='%23cbd5e1'/><path d='M13 52c3-9 31-9 34 0' fill='%23cbd5e1'/></svg>";
-        card.innerHTML = `
-          <div class="id-top">
-            <img class="id-photo" src="${avatarSrc}" alt="" onclick="showImage('${avatarSrc}')" />
-            <div class="id-meta">
-              <strong style="color:var(--text);font-size:0.96rem;">${esc(m.name)}</strong>
-              <span>${esc(m.phone)}</span>
-              <span>${t.mDate}: ${esc(m.date)}</span>
-            </div>
-          </div>
-          ${m.idProof ? `<img class="id-proof-thumb" src="${m.idProof}" alt="" onclick="showImage('${m.idProof}')" title="${t.viewIdProof}" />` : ""}
-          <div class="id-actions no-print">
-            <button class="btn-sm-edit" onclick="startEditMember(${m.id})">${t.editBtn}</button>
-            <button class="btn-sm-del" onclick="removeMember(${m.id})">${t.delBtn}</button>
-          </div>
-        `;
+        card.innerHTML = buildMemberCardHTML(m);
         mGrid.appendChild(card);
       });
+
+      renderQuickSpotlight();
 
       const cQuery = (document.getElementById("searchChandaBox").value || "").toLowerCase();
       const cFilter = document.getElementById("filterChandaStatus").value || "ALL";
       const cBody = document.getElementById("chandaTableBody");
       cBody.innerHTML = "";
 
-      let sumCollected = 0;
+      let sumChandaPaid = 0;
 
       data.chanda.forEach(c => {
         const st = getStatusInfo(c.target, c.paid);
-        sumCollected += Number(c.paid) || 0;
+        sumChandaPaid += Number(c.paid) || 0;
 
         const okText = `${c.name} ${c.note || ""}`.toLowerCase().includes(cQuery);
         const okFilter = cFilter === "ALL" || st.code === cFilter;
@@ -1702,6 +2044,7 @@
           <td>${esc(ex.date)}</td>
           <td><strong>${esc(ex.title)}</strong></td>
           <td>${esc(ex.mode)}</td>
+          <td>${ex.billPhoto ? `<img class="bill-thumb" src="${ex.billPhoto}" alt="" onclick="showImage('${ex.billPhoto}')" />` : "-"}</td>
           <td>${esc(ex.note || "-")}</td>
           <td class="val-amber" style="font-weight:800;"><span class="inr-icon" style="width:18px;height:18px;font-size:0.75rem;margin-right:4px;">₹</span>${Number(ex.amount).toLocaleString("en-IN")}</td>
           <td class="no-print">
@@ -1712,10 +2055,11 @@
         eBody.appendChild(tr);
       });
 
-      const availableBalance = sumCollected - sumExpense;
+      const totalCollected = sumMemberPaid + sumChandaPaid;
+      const availableBalance = totalCollected - sumExpense;
 
       document.getElementById("box1Val").textContent = data.members.length;
-      document.getElementById("box2Val").textContent = sumCollected.toLocaleString("en-IN");
+      document.getElementById("box2Val").textContent = totalCollected.toLocaleString("en-IN");
       document.getElementById("box3TotalInput").value = data.manualCombinedTotal || "";
       document.getElementById("box4Val").textContent = availableBalance.toLocaleString("en-IN");
       document.getElementById("box5Val").textContent = sumExpense.toLocaleString("en-IN");
@@ -1768,11 +2112,11 @@
 
     function exportCSV() {
       const rows = [
-        ["Section", "Name/Item", "Number/Mode", "Fixed/Amount", "Paid", "Pending", "Date", "Note"],
-        ...data.members.map(m => ["Member", m.name, m.phone, "", "", "", m.date, ""]),
+        ["Section", "Name/Item", "Number/Mode", "Amount", "Pending", "Status", "Date", "Note"],
+        ...data.members.map(m => ["Member", m.name, m.phone, m.amount || 0, m.pending || 0, m.status || "PAID", m.date, ""]),
         ...data.chanda.map(c => {
           const st = getStatusInfo(c.target, c.paid);
-          return ["Chanda", c.name, c.mode, c.target, c.paid, st.due, c.date, c.note || ""];
+          return ["Chanda", c.name, c.mode, c.paid, st.due, st.code, c.date, c.note || ""];
         }),
         ...data.expenses.map(ex => ["Expense", ex.title, ex.mode, ex.amount, "", "", ex.date, ex.note || ""])
       ];
