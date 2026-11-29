@@ -1,0 +1,11 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Ganesh Puja Samiti",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Ganesh Puja Samiti",
+  "start_url": "/",
+  "theme_color": "#ffffff"
+}
